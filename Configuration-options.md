@@ -53,12 +53,12 @@ A table containing `description` => `[ image, uri ]` mappings. `image` can be lo
 
 <br><br>
 
-## `code`
-A table of nested options controlling how code blocks are rendered as HTML. See the specific entries below.
+## `code_blocks`
+A table of nested options controlling how `<code>` blocks are rendered as HTML. See the specific entries below.
 
 <br><br>
 
-## `code.enums`
+## `code_blocks.enums`
 Injects additional enum values into the syntax highligher.
 
 #### Schema:
@@ -78,18 +78,18 @@ namespace magic
 }
 ```
 ```toml
-[code]
+[code_blocks]
 enums = [
     'magic::values::[a-zA-Z]+'
 ]
 ```
 
-#### ℹ&#xFE0F; Note:
+#### ℹ&#xFE0F; Notes:
 You do not need to add enum values from your own code or from the C++ standard library; Poxy does this for you.
 
 <br><br>
 
-## `code.macros`
+## `code_blocks.macros`
 Injects additional preprocessor macro `#defines` into the syntax highlighter.
 
 #### Schema:
@@ -97,21 +97,21 @@ A single `regex` or an array of `regexes`.
 
 #### Example:
 ```toml
-[code]
+[code_blocks]
 macros = [
     'TOML_[A-Z0-9_]+?',
     'print_value'
 ]
 ```
 
-#### ℹ&#xFE0F; Note:
+#### ℹ&#xFE0F; Notes:
 You generally do not need to add macros from your own code or [C++ feature test macros] since Poxy does this for
 you. That being said, given library-specific defines tend to be 'namespaced' using a common prefix, a catch-all regex
 can be a useful future-proofing mechanism.
 
 <br><br>
 
-## `code.namespaces`
+## `code_blocks.namespaces`
 Injects additional namespaces into the syntax highlighter.
 
 #### Schema:
@@ -125,18 +125,18 @@ namespace magic
 }
 ```
 ```toml
-[code]
+[code_blocks]
 namespaces = [
     'magic(::more_magic)?'
 ]
 ```
 
-#### ℹ&#xFE0F; Note:
+#### ℹ&#xFE0F; Notes:
 You do not need to add namespaces from your own code or from the C++ standard library; Poxy does this for you.
 
 <br><br>
 
-## `code.numeric_literals`
+## `code_blocks.numeric_literals`
 Injects additional numeric literal operators into the syntax highlighter.
 
 #### Schema:
@@ -150,7 +150,7 @@ constexpr uint64_t operator"" _u64 (unsigned long long n) noexcept
 }
 ```
 ```toml
-[code]
+[code_blocks]
 numeric_literals = [
     '_u64'
 ]
@@ -158,7 +158,7 @@ numeric_literals = [
 
 <br><br>
 
-## `code.string_literals`
+## `code_blocks.string_literals`
 Injects additional string literal operators into the syntax highlighter.
 
 #### Schema:
@@ -172,7 +172,7 @@ void operator"" _print(const char* str)
 }
 ```
 ```toml
-[code]
+[code_blocks]
 string_literals = [
     '_print'
 ]
@@ -180,7 +180,7 @@ string_literals = [
 
 <br><br>
 
-## `code.types`
+## `code_blocks.types`
 Injects additional typenames into the syntax highlighter.
 
 #### Schema:
@@ -188,13 +188,13 @@ A single `regex` or an array of `regexes`.
 
 #### Example:
 ```toml
-[code]
+[code_blocks]
 types = [
     'my::namespace::(foo|bar)'
 ]
 ```
 
-#### ℹ&#xFE0F; Note:
+#### ℹ&#xFE0F; Notes:
 You do not need to add typenames from your own code or from the C++ standard library; Poxy does this for you.
 
 <br><br>
@@ -231,7 +231,7 @@ A table containing `macro` => `expansion` mappings.
 'TOML_ABI_NAMESPACE_BOOL(...)'        = 'static_assert(true)'
 ```
 
-#### ℹ&#xFE0F; Note:
+#### ℹ&#xFE0F; Notes:
 In addition to the [C++ feature test macros], Poxy automatically defines many 'built-in' macros for you:
 | macro                     | expansion                            |
 |---------------------------|--------------------------------------|
@@ -264,9 +264,9 @@ A `string`.
 description = 'TOML for modern C++'
 ```
 
-#### ℹ&#xFE0F; Note:
-Poxy will attempt to derive the value from neighbouring `Doxyfile` or `Doxyfile-mcss` files if this property is not
-explicitly specified in `poxy.toml`.
+#### ℹ&#xFE0F; Notes:
+Poxy will attempt to derive the value from `PROJECT_BRIEF` in neighbouring `Doxyfile` or `Doxyfile-mcss` files if this
+property is not explicitly specified in `poxy.toml`.
 
 #### Related Doxygen options:
 [PROJECT_BRIEF]
@@ -300,6 +300,9 @@ paths           = '../examples'
 recursive_paths = [ '../../include', '../../src' ]
 patterns        = [ '*.h' , '*.cpp' ]
 ```
+
+#### ℹ&#xFE0F; Notes:
+Poxy will merge these paths with those specified as `EXAMPLE_PATH` in neighbouring `Doxyfile` or `Doxyfile-mcss` files.
 
 #### Related Doxygen options:
 [EXAMPLE_PATH]  
@@ -402,6 +405,9 @@ paths           = '../images'
 # recursive_paths = [ ]
 ```
 
+#### ℹ&#xFE0F; Notes:
+Poxy will merge these paths with those specified as `IMAGE_PATH` in neighbouring `Doxyfile` or `Doxyfile-mcss` files.
+
 #### Related Doxygen options:
 [IMAGE_PATH]
 
@@ -449,7 +455,7 @@ inline_namespaces = [
 ]
 ```
 
-#### ℹ&#xFE0F; Note:
+#### ℹ&#xFE0F; Notes:
 This property is unnecessary if you're using Doxygen 1.8.19 or later.
 
 <br><br>
@@ -507,6 +513,10 @@ A `string`.
 logo = 'images/logo.png'
 ```
 
+#### ℹ&#xFE0F; Notes:
+Poxy will attempt to derive the value from `PROJECT_LOGO` in neighbouring `Doxyfile` or `Doxyfile-mcss` files
+if this property is not explicitly specified in `poxy.toml`.
+
 #### Related Doxygen options:
 [PROJECT_LOGO]
 
@@ -537,9 +547,9 @@ A `string`.
 name = 'toml++'
 ```
 
-#### ℹ&#xFE0F; Note:
-Poxy will attempt to derive the value from neighbouring `Doxyfile` or `Doxyfile-mcss` files if this property is not
-explicitly specified in `poxy.toml`.
+#### ℹ&#xFE0F; Notes:
+Poxy will attempt to derive the value from `PROJECT_NAME` in neighbouring `Doxyfile` or `Doxyfile-mcss` files
+if this property is not explicitly specified in `poxy.toml`.
 
 #### Related Doxygen options:
 [PROJECT_NAME]
@@ -574,7 +584,7 @@ navbar = [
 ]
 ```
 
-#### ℹ&#xFE0F; Note:
+#### ℹ&#xFE0F; Notes:
 The `github` link is always added if a repository is specified, though you can explicitly specify it yourself
 if you wish to change its position on the navbar.
 
@@ -669,6 +679,9 @@ recursive_paths = [ '../include' ]
 patterns        = [ '*.h' , '*.dox' ]
 ```
 
+#### ℹ&#xFE0F; Notes:
+Poxy will merge these paths with those specified as `INPUT` in neighbouring `Doxyfile` or `Doxyfile-mcss` files.
+
 #### Related Doxygen options:
 [INPUT]  
 [FILE_PATTERNS]  
@@ -688,6 +701,9 @@ A single `string` or an array of `strings`.
 strip_paths     = [ '../include' ]
 ```
 
+#### ℹ&#xFE0F; Notes:
+Poxy will merge these values with those specified as `STRIP_FROM_PATH` in neighbouring `Doxyfile` or `Doxyfile-mcss` files.
+
 #### Related Doxygen options:
 [STRIP_FROM_PATH]
 
@@ -705,7 +721,7 @@ A single `string` or an array of `strings`.
 strip_includes  = 'include/'
 ```
 
-#### ℹ&#xFE0F; Note:
+#### ℹ&#xFE0F; Notes:
 This property is applied _after_ [`sources.strip_paths`]; the final rendered version of `#include` directives is a
 combination of both options.
 
@@ -715,6 +731,23 @@ combination of both options.
 <br><br>
 
 ## `tagfiles`
+Specifies additional tagfiles for Doxygen to use during documentation generation.
+
+#### Schema:
+A table of `tagfile` => `base_uri` mappings. `tagfile` can be local or a fully-qualified external link
+to a web resource (in which case it is downloaded and cached locally).
+
+#### Example:
+```toml
+[tagfiles]
+'https://marzer.github.io/tomlplusplus/tomlplusplus.tagfile.xml' = 'https://marzer.github.io/tomlplusplus/'
+```
+
+#### ℹ&#xFE0F; Notes:
+You don't need to apply the C++ standard library tagfile from cppreference.com; Poxy automatically does this for you.
+
+#### Related Doxygen options:
+[TAGFILES]
 
 <br><br>
 
@@ -723,18 +756,94 @@ A table of nested options relating to the handling of warnings. See the specific
 
 <br><br>
 
+## `warnings.enabled`
+Controls the emission of all warnings.
+
+#### Schema:
+A `boolean`.
+
+#### Default:
+`true`
+
+#### Example:
+```toml
+[warnings]
+enabled = true
+```
+
+#### ℹ&#xFE0F; Notes:
+Poxy will attempt to derive the value from `WARNINGS` in neighbouring `Doxyfile` or `Doxyfile-mcss` files
+if this property is not explicitly specified in `poxy.toml`.
+
+#### Related Doxygen options:
+[WARNINGS]
+
+<br><br>
+
+## `warnings.treat_as_errors`
+Specifies whether warnings should be treated as errors and cause Poxy to exit with an error code.
+
+#### Schema:
+A `boolean`.
+
+#### Default:
+`false`
+
+#### Example:
+```toml
+[warnings]
+treat_as_errors = true
+```
+
+#### ℹ&#xFE0F; Notes:
+Poxy will attempt to derive the value from `WARN_AS_ERROR` in neighbouring `Doxyfile` or `Doxyfile-mcss` files
+if this property is not explicitly specified in `poxy.toml`.  
+
+You can also enable this on the command-line using `--werror`.
+The command-line option always takes precedence over config files.
+
+#### Related Doxygen options:
+[WARN_AS_ERROR]
+
+<br><br>
+
+## `warnings.undocumented`
+Specifies if undocumented classes, types, defines etc. should cause Doxygen to emit warnings.
+
+#### Schema:
+A `boolean`.
+
+#### Default:
+`true`
+
+#### Example:
+```toml
+[warnings]
+undocumented = false
+```
+
+#### ℹ&#xFE0F; Notes:
+Poxy will attempt to derive the value from `WARN_IF_UNDOCUMENTED` in neighbouring `Doxyfile` or `Doxyfile-mcss` files
+if this property is not explicitly specified in `poxy.toml`.  
+
+#### Related Doxygen options:
+[WARN_IF_UNDOCUMENTED]
+
+
+
+
 [C++ feature test macros]: https://en.cppreference.com/w/cpp/feature_test
 
 [`aliases`]: #aliases
 [`autolinks`]: #autolinks
 [`badges`]: #badges
-[`code.enums`]: #code.enums
-[`code.macros`]: #code.macros
-[`code.namespaces`]: #code.namespaces
-[`code.numeric_literals`]: #code.numeric_literals
-[`code.string_literals`]: #code.string_literals
-[`code.types`]: #code.types
-[`code`]: #code
+[`code_blocks.enums`]: #code_blocks.enums
+[`code_blocks.macros`]: #code_blocks.macros
+[`code_blocks.namespaces`]: #code_blocks.namespaces
+[`code_blocks.numeric_literals`]: #code_blocks.numeric_literals
+[`code_blocks.string_literals`]: #code_blocks.string_literals
+[`code_blocks.types`]: #code_blocks.types
+[`code_blocks`]: #code_blocks
 [`cpp`]: #cpp
 [`defines`]: #defines
 [`description`]: #description
@@ -789,6 +898,10 @@ A table of nested options relating to the handling of warnings. See the specific
 [RECURSIVE]: https://www.doxygen.nl/manual/config.html#cfg_recursive
 [STRIP_FROM_INC_PATH]: https://www.doxygen.nl/manual/config.html#cfg_strip_from_inc_path
 [STRIP_FROM_PATH]: https://www.doxygen.nl/manual/config.html#cfg_strip_from_path
+[TAGFILES]: https://www.doxygen.nl/manual/config.html#cfg_tagfiles
+[WARN_AS_ERROR]: https://www.doxygen.nl/manual/config.html#cfg_warn_as_error
+[WARN_IF_UNDOCUMENTED]: https://www.doxygen.nl/manual/config.html#cfg_warn_if_undocumented
+[WARNINGS]: https://www.doxygen.nl/manual/config.html#cfg_warnings
 
 [M_FAVICON]: https://mcss.mosra.cz/documentation/doxygen/#configuration
 [M_LINKS_NAVBAR1]: https://mcss.mosra.cz/documentation/doxygen/#navbar-links
