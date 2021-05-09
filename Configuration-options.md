@@ -1,51 +1,51 @@
-- [`aliases`]
-- [`autolinks`]
-- [`badges`]
-- [`code_blocks`]
-    + [`code_blocks.enums`]
-    + [`code_blocks.macros`]
-    + [`code_blocks.namespaces`]
-    + [`code_blocks.numeric_literals`]
-    + [`code_blocks.string_literals`]
-    + [`code_blocks.types`]
-- [`cpp`]
-- [`defines`]
-- [`description`]
-- [`examples`]
-    + [`examples.paths`]
-    + [`examples.recursive_paths`]
-    + [`examples.patterns`]
-- [`extra_files`]
-- [`favicon`]
-- [`generate_tagfile`]
-- [`github`]
-- [`images`]
-    + [`images.paths`]
-    + [`images.recursive_paths`]
-- [`implementation_headers`]
-- [`inline_namespaces`]
-- [`internal_docs`]
-- [`license`]
-- [`logo`]
-- [`meta_tags`]
-- [`name`]
-- [`navbar`]
-- [`private_repo`]
-- [`show_includes`]
-- [`sources`]
-    + [`sources.extract_all`]
-    + [`sources.paths`]
-    + [`sources.recursive_paths`]
-    + [`sources.patterns`]
-    + [`sources.strip_paths`]
-    + [`sources.strip_includes`]
-- [`tagfiles`]
-- [`warnings`]
-    + [`warnings.enabled`]
-    + [`warnings.treat_as_errors`]
-    + [`warnings.undocumented`]
+- [aliases]
+- [autolinks]
+- [badges]
+- [code_blocks]
+    + [code_blocks.enums]
+    + [code_blocks.macros]
+    + [code_blocks.namespaces]
+    + [code_blocks.numeric_literals]
+    + [code_blocks.string_literals]
+    + [code_blocks.types]
+- [cpp]
+- [defines]
+- [description]
+- [examples]
+    + [examples.paths]
+    + [examples.recursive_paths]
+    + [examples.patterns]
+- [extra_files]
+- [favicon]
+- [generate_tagfile]
+- [github]
+- [images]
+    + [images.paths]
+    + [images.recursive_paths]
+- [implementation_headers]
+- [inline_namespaces]
+- [internal_docs]
+- [license]
+- [logo]
+- [meta_tags]
+- [name]
+- [navbar]
+- [private_repo]
+- [show_includes]
+- [sources]
+    + [sources.extract_all]
+    + [sources.paths]
+    + [sources.recursive_paths]
+    + [sources.patterns]
+    + [sources.strip_paths]
+    + [sources.strip_includes]
+- [tagfiles]
+- [warnings]
+    + [warnings.enabled]
+    + [warnings.treat_as_errors]
+    + [warnings.undocumented]
 
-<br><br>
+<br>
 
 ## `aliases`
 Doxygen `@command` aliases.  
@@ -122,9 +122,7 @@ namespace magic
 ```
 ```toml
 [code_blocks]
-enums = [
-    'magic::values::[a-zA-Z]+'
-]
+enums = [ 'magic::values::[a-zA-Z]+' ]
 ```
 
 #### ℹ&#xFE0F; Notes:
@@ -141,10 +139,7 @@ A single `regex` or an array of `regexes`.
 #### Example:
 ```toml
 [code_blocks]
-macros = [
-    'TOML_[A-Z0-9_]+?',
-    'print_value'
-]
+macros = [ 'TOML_[A-Z0-9_]+?', 'print_value' ]
 ```
 
 #### ℹ&#xFE0F; Notes:
@@ -169,9 +164,7 @@ namespace magic
 ```
 ```toml
 [code_blocks]
-namespaces = [
-    'magic(::more_magic)?'
-]
+namespaces = [ 'magic(::more_magic)?' ]
 ```
 
 #### ℹ&#xFE0F; Notes:
@@ -194,9 +187,7 @@ constexpr uint64_t operator"" _u64 (unsigned long long n) noexcept
 ```
 ```toml
 [code_blocks]
-numeric_literals = [
-    '_u64'
-]
+numeric_literals = [ '_u64' ]
 ```
 
 <br><br>
@@ -216,9 +207,7 @@ void operator"" _print(const char* str)
 ```
 ```toml
 [code_blocks]
-string_literals = [
-    '_print'
-]
+string_literals = [ '_print' ]
 ```
 
 <br><br>
@@ -232,9 +221,7 @@ A single `regex` or an array of `regexes`.
 #### Example:
 ```toml
 [code_blocks]
-types = [
-    'my::namespace::(foo|bar)'
-]
+types = [ 'my::namespace::(foo|bar)' ]
 ```
 
 #### ℹ&#xFE0F; Notes:
@@ -493,9 +480,7 @@ A single `string` or an array of `strings`.
 
 #### Example:
 ```toml
-inline_namespaces = [
-    'toml::literals'
-]
+inline_namespaces = [ 'toml::literals' ]
 ```
 
 #### ℹ&#xFE0F; Notes:
@@ -621,10 +606,7 @@ A single `string` or list of `strings`:
 
 #### Example
 ```toml
-navbar = [
-    'namespaces',
-    'classes'
-]
+navbar = [ 'namespaces', 'classes' ]
 ```
 
 #### ℹ&#xFE0F; Notes:
@@ -923,6 +905,53 @@ if this property is not explicitly specified in `poxy.toml`.
 [`warnings.enabled`]: #warningsenabled
 [`warnings.treat_as_errors`]: #warningstreat_as_errors
 [`warnings.undocumented`]: #warningsundocumented
+
+[aliases]: #aliases
+[autolinks]: #autolinks
+[badges]: #badges
+[code_blocks.enums]: #code_blocksenums
+[code_blocks.macros]: #code_blocksmacros
+[code_blocks.namespaces]: #code_blocksnamespaces
+[code_blocks.numeric_literals]: #code_blocksnumeric_literals
+[code_blocks.string_literals]: #code_blocksstring_literals
+[code_blocks.types]: #code_blockstypes
+[code_blocks]: #code_blocks
+[cpp]: #cpp
+[defines]: #defines
+[description]: #description
+[examples.paths]: #examplespaths
+[examples.patterns]: #examplespatterns
+[examples.recursive_paths]: #examplesrecursive_paths
+[examples]: #examples
+[extra_files]: #extra_files
+[favicon]: #favicon
+[generate_tagfile]: #generate_tagfile
+[github]: #github
+[images.paths]: #imagespaths
+[images.recursive_paths]: #imagesrecursive_paths
+[images]: #images
+[implementation_headers]: #implementation_headers
+[inline_namespaces]: #inline_namespaces
+[internal_docs]: #internal_docs
+[license]: #license
+[logo]: #logo
+[meta_tags]: #meta_tags
+[name]: #name
+[navbar]: #navbar
+[private_repo]: #private_repo
+[show_includes]: #show_includes
+[sources.extract_all]: #sourcesextract_all
+[sources.paths]: #sourcespaths
+[sources.patterns]: #sourcespatterns
+[sources.recursive_paths]: #sourcesrecursive_paths
+[sources.strip_includes]: #sourcesstrip_includes
+[sources.strip_paths]: #sourcesstrip_paths
+[sources]: #sources
+[tagfiles]: #tagfiles
+[warnings]: #warnings
+[warnings.enabled]: #warningsenabled
+[warnings.treat_as_errors]: #warningstreat_as_errors
+[warnings.undocumented]: #warningsundocumented
 
 
 [ALIASES]: https://www.doxygen.nl/manual/config.html#cfg_aliases
