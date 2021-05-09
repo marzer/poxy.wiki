@@ -6,28 +6,28 @@ self-contained example to copy-and-paste from. Otherwise:
 ## `aliases`
 Doxygen `@command` aliases.  
 
-**Schema:**  
+#### Schema:
 A table containing `alias` => `substitution` mappings.
 
-**Example:**  
+#### Example:
 ```toml
 [aliases]
 'make_link{1}' = '<a href="\1">\1</a>'
 'make_link{2}' = '<a href="\1">\2</a>'
 ```
 
-**Related Doxygen option:**  
-[ALIASES](https://www.doxygen.nl/manual/config.html#cfg_aliases)
+#### Related Doxygen option:
+[ALIASES]
 
 <br><br>
 
 ## `autolinks`
 Adds additional automatic hotlinking beyond what Doxygen and tagfiles can provide alone.
 
-**Schema:**  
+#### Schema:
 A table containing `regex` => `uri` mappings. `uri` can be local or a fully-qualified external link.
 
-**Example:**  
+#### Example:
 ```toml
 [autolinks]
 '(?:toml::)?parse[_ ]results?' = 'classtoml_1_1parse__result.html'
@@ -40,10 +40,10 @@ A table containing `regex` => `uri` mappings. `uri` can be local or a fully-qual
 ## `badges`
 Adds shields.io-style badges under your main page's banner image.
 
-**Schema:**  
+#### Schema:
 A table containing `description` => `[ image, uri ]` mappings. `image` can be local or a fully-qualified external link.
 
-**Example:**  
+#### Example:
 ```toml
 [badges]
 'C++20'       = [ 'badge-C++20.svg', 'https://en.cppreference.com/w/cpp/compiler_support' ]
@@ -52,18 +52,164 @@ A table containing `description` => `[ image, uri ]` mappings. `image` can be lo
 
 <br><br>
 
+## `code`
+A table of nested options controlling how code blocks are rendered as HTML. See the specific entries below.
+
+<br><br>
+
+## `code.enums`
+Injects additional enum values into the syntax highligher.
+
+#### Schema:
+A single `regex` or an array of `regexes`.  
+
+#### Example:
+```cpp
+namespace magic
+{
+    enum class values
+    {
+        a,
+        b,
+        c,
+        COUNT
+    };
+}
+```
+```toml
+[code]
+enums = [
+    'magic::values::[a-zA-Z]+'
+]
+```
+
+#### ℹ&#xFE0F; Note:
+You do not need to add enum values from your own code or from the C++ standard library; Poxy does this for you.
+
+<br><br>
+
+## `code.macros`
+Injects additional preprocessor macro `#defines` into the syntax highlighter.
+
+#### Schema:
+A single `regex` or an array of `regexes`.  
+
+#### Example:
+```toml
+[code]
+macros = [
+    'TOML_[A-Z0-9_]+?',
+    'print_value'
+]
+```
+
+#### ℹ&#xFE0F; Note:
+You generally do not need to add macros from your own code or [C++ feature test macros] since Poxy does this for
+you. That being said, given library-specific defines tend to be 'namespaced' using a common prefix, a catch-all regex
+can be a useful future-proofing mechanism.
+
+<br><br>
+
+## `code.namespaces`
+Injects additional namespaces into the syntax highlighter.
+
+#### Schema:
+A single `regex` or an array of `regexes`.  
+
+#### Example:
+```cpp
+namespace magic
+{
+    namespace more_magic { /* ... */ }
+}
+```
+```toml
+[code]
+namespaces = [
+    'magic(::more_magic)?'
+]
+```
+
+#### ℹ&#xFE0F; Note:
+You do not need to add namespaces from your own code or from the C++ standard library; Poxy does this for you.
+
+<br><br>
+
+## `code.numeric_literals`
+Injects additional numeric literal operators into the syntax highlighter.
+
+#### Schema:
+A single `regex` or an array of `regexes`.  
+
+#### Example:
+```cpp
+constexpr uint64_t operator"" _u64 (unsigned long long n) noexcept
+{
+    return static_cast<uint64_t>(n);
+}
+```
+```toml
+[code]
+numeric_literals = [
+    '_u64'
+]
+```
+
+<br><br>
+
+## `code.string_literals`
+Injects additional string literal operators into the syntax highlighter.
+
+#### Schema:
+A single `regex` or an array of `regexes`.  
+
+#### Example:
+```cpp
+void operator"" _print(const char* str)
+{
+    std::cout << str << '\n';
+}
+```
+```toml
+[code]
+string_literals = [
+    '_print'
+]
+```
+
+<br><br>
+
+## `code.types`
+Injects additional typenames into the syntax highlighter.
+
+#### Schema:
+A single `regex` or an array of `regexes`.  
+
+#### Example:
+```toml
+[code]
+types = [
+    'my::namespace::(foo|bar)'
+]
+```
+
+#### ℹ&#xFE0F; Note:
+You do not need to add typenames from your own code or from the C++ standard library; Poxy does this for you.
+
+<br><br>
+
 ## `cpp`
 Specifies the minimum C++ version your project targets. Effects:
 - Adds a badge under your main page's banner image
 - Dictates which [C++ feature test macros] are fed to Doxygen's preprocessor
 
-**Schema:**  
+#### Schema:
 A `string` or `integer` containing the C++ standard year as YYYY or YY, e.g. `2003`, `17`, `'20'`, etc.
 
-**Default:**  
+#### Default:
 The current three-yearly C++ standard as if by `(current year - 2)`.
 
-**Example:**  
+#### Example:
 ```toml
 cpp = 17
 ```
@@ -73,10 +219,10 @@ cpp = 17
 ## `defines`
 Specifies additional macros to pass to Doxygen's preprocessor. Also makes these definitions known to the syntax highlighter.
 
-**Schema:**  
+#### Schema:
 A table containing `macro` => `expansion` mappings.
 
-**Example:**  
+#### Example:
 ```toml
 [defines]
 'TOML_ASYMMETRICAL_EQUALITY_OPS(...)' = 'static_assert(true)'
@@ -84,10 +230,7 @@ A table containing `macro` => `expansion` mappings.
 'TOML_ABI_NAMESPACE_BOOL(...)'        = 'static_assert(true)'
 ```
 
-**Related Doxygen option:**  
-[PREDEFINED](https://www.doxygen.nl/manual/config.html#cfg_predefined)
-
-**ℹ&#xFE0F; Note:**  
+#### ℹ&#xFE0F; Note:
 In addition to the [C++ feature test macros], Poxy automatically defines many 'built-in' macros for you:
 | macro                     | expansion                            |
 |---------------------------|--------------------------------------|
@@ -104,30 +247,33 @@ In addition to the [C++ feature test macros], Poxy automatically defines many 'b
 
 Poxy will also use any `PREDEFINED` values it finds in neighbouring `Doxyfile` or `Doxyfile-mcss` files.
 
+#### Related Doxygen option:
+[PREDEFINED]
+
 <br><br>
 
 ## `description`
 A brief description of the project.
 
-**Schema:**  
+#### Schema:
 A `string`.
 
-**Example:**  
+#### Example:
 ```toml
 description = 'TOML for modern C++'
 ```
 
-**Related Doxygen option:**  
-[PROJECT_BRIEF](https://www.doxygen.nl/manual/config.html#cfg_project_brief)
-
-**ℹ&#xFE0F; Note:**  
+#### ℹ&#xFE0F; Note:
 Poxy will attempt to derive the value from neighbouring `Doxyfile` or `Doxyfile-mcss` files if this property is not
 explicitly specified in `poxy.toml`.
+
+#### Related Doxygen option:
+[PROJECT_BRIEF]
 
 <br><br>
 
 ## `examples`
-A table of nested options relating to example code sources. See the specific entries below.
+A table of nested options relating to Doxygen's discovery of example code for `@include`, `@snippet`, et cetera. See the specific entries below.
 
 <br><br>
 
@@ -139,14 +285,14 @@ Specifies the input paths and file path filter patterns used by Doxygen to disco
 `@include`, `@snippet`, etc. Directories specified using `recursive_paths` are searched recursively, while those
 specified using `paths` are only subject to shallow searches.
 
-**Schema:**  
+#### Schema:
 A single `string` or an array of `strings`.  
 
-**Default:**  
+#### Default:
 - `paths` and `recursive_paths`: No paths are specified by default.
 - `patterns`: `*` (all files are matched)
 
-**Example:**  
+#### Example:
 ```toml
 [examples]
 paths           = '../examples'
@@ -154,20 +300,20 @@ recursive_paths = [ '../../include', '../../src' ]
 patterns        = [ '*.h' , '*.cpp' ]
 ```
 
-**Related Doxygen options:**  
-[EXAMPLE_PATH](https://www.doxygen.nl/manual/config.html#cfg_example_path)  
-[EXAMPLE_RECURSIVE](https://www.doxygen.nl/manual/config.html#cfg_example_recursive)  
-[EXAMPLE_PATTERNS](https://www.doxygen.nl/manual/config.html#cfg_example_patterns)  
+#### Related Doxygen options:
+[EXAMPLE_PATH]  
+[EXAMPLE_RECURSIVE]  
+[EXAMPLE_PATTERNS]  
 
 <br><br>
 
 ## `extra_files`
 A list of local files to copy verbatim to the output `html` directory.
 
-**Schema:**  
+#### Schema:
 A single `string` or an array of `strings`.  
 
-**Example:**  
+#### Example:
 ```toml
 extra_files = [
     'images/banner_small.png',
@@ -177,43 +323,43 @@ extra_files = [
 ]
 ```
 
-**Related Doxygen option:**  
-[HTML_EXTRA_FILES](https://www.doxygen.nl/manual/config.html#cfg_html_extra_files)  
+#### Related Doxygen option:
+[HTML_EXTRA_FILES]
 
 <br><br>
 
 ## `favicon`
 Path to the icon file to use as the HTML site's favicon.
 
-**Schema:**  
+#### Schema:
 A `string`.
 
-**Example:**  
+#### Example:
 ```toml
 favicon = 'images/favicon.ico'
 ```
 
-**Related m.css option:**  
-[M_FAVICON](https://mcss.mosra.cz/documentation/doxygen/#configuration)  
+#### Related m.css option:
+[M_FAVICON]
 
 <br><br>
 
 ## `generate_tagfile`
 Specifies whether a doxygen tagfile should be generated and linked to in HTML page footers.
 
-**Schema:**  
+#### Schema:
 A `boolean`.
 
-**Default:**  
+#### Default:
 `true`
 
-**Example:**  
+#### Example:
 ```toml
 generate_tagfile = true
 ```
 
-**Related Doxygen option:**  
-[GENERATE_TAGFILE](https://www.doxygen.nl/manual/config.html#cfg_generate_tagfile)  
+#### Related Doxygen option:
+[GENERATE_TAGFILE]
 
 <br><br>
 
@@ -223,10 +369,155 @@ Specifies the github repository the project relates to. Effects:
 - Adds "GitHub" and "Report an issue" links to the page footer
 - Adds a "Releases" badge under the main page's banner (if [`private_repo`] is `false`)
 
-**Schema:**  
+#### Schema:
 A GitHub `user/repository` string.
 
-**Example:**  
+#### Example:
 ```toml
 github = 'marzer/tomlplusplus'
 ```
+
+<br><br>
+
+## `images`
+A table of nested options relating to Doxygen's discovery of image files for the `@image` command.
+See the specific entries below.
+
+<br><br>
+
+## `images.paths`
+## `images.recursive_paths`
+Specifies the input paths used by Doxygen to discover images specified using the `@image` command.
+Directories specified using `recursive_paths` are searched recursively, while those specified using `paths`
+are only subject to shallow searches.
+
+#### Schema:
+A single `string` or an array of `strings`.  
+
+#### Example:
+```toml
+[images]
+paths           = '../images'
+# recursive_paths = [ ]
+```
+
+#### Related Doxygen options:
+[IMAGE_PATH]
+
+<br><br>
+
+## `implementation_headers`
+Folds documentation from internal implementation headers up into the public header they support.
+
+#### Schema:
+A table containing `header` => `impl header` mappings.
+
+#### Example:
+Given a project with the following structure:
+```
+/include
+    /impl
+        strings_utf8.h
+        strings_utf16.h
+        strings_utf32.h
+    strings.h
+```
+To have all documentation parsed from the `/impl/strings_XXXX.h` headers appear as though it were
+actually from `strings.h`:
+```toml
+[implementation_headers]
+'include/strings.h' = [
+    'include/impl/strings_utf8.h',
+    'include/impl/strings_utf16.h',
+    'include/impl/strings_utf32.h'
+]
+```
+
+<br><br>
+
+## `inline_namespaces`
+Tells Doxygen which namespaces are `inline namespaces`, since older versions of Doxygen would lose this information.
+
+#### Schema:
+A single `string` or an array of `strings`.  
+
+#### Example:
+```toml
+inline_namespaces = [
+    'toml::literals'
+]
+```
+
+#### ℹ&#xFE0F; Note:
+This property is unnecessary if you're using Doxygen 1.8.19 or later.
+
+<br><br>
+
+## `internal_docs`
+Specifies that the documentation generated from this config file is 'internal'. Effects:
+- `true`:
+    - Sets Doxygen's [INTERNAL_DOCS] to `YES`
+    - Adds `private` and `internal` to Doxygen's [ENABLED_SECTIONS]
+- `false`:
+    - Sets Doxygen's [INTERNAL_DOCS] to `NO`
+    - Adds `public` and `external` to Doxygen's [ENABLED_SECTIONS]
+
+#### Schema:
+A `boolean`.
+
+#### Default:
+`false`
+
+#### Example:
+```toml
+internal_docs = false
+```
+
+#### Related Doxygen options:
+[INTERNAL_DOCS]
+[ENABLED_SECTIONS]
+
+[C++ feature test macros]: https://en.cppreference.com/w/cpp/feature_test
+
+[`aliases`]: #aliases
+[`autolinks`]: #autolinks
+[`badges`]: #badges
+[`code`]: #code
+[`code.enums`]: #code.enums
+[`code.macros`]: #code.macros
+[`code.namespaces`]: #code.namespaces
+[`code.numeric_literals`]: #code.numeric_literals
+[`code.string_literals`]: #code.string_literals
+[`code.types`]: #code.types
+[`cpp`]: #cpp
+[`defines`]: #defines
+[`description`]: #description
+[`examples`]: #examples
+[`examples.paths`]: #examples.paths
+[`examples.recursive_paths`]: #examples.recursive_paths
+[`examples.patterns`]: #examples.patterns
+[`extra_files`]: #extra_files
+[`favicon`]: #favicon
+[`generate_tagfile`]: #generate_tagfile
+[`github`]: #github
+[`images`]: #images
+[`images.paths`]: #images.paths
+[`images.recursive_paths`]: #images.recursive_paths
+[`implementation_headers`]: #implementation_headers
+[`inline_namespaces`]: #inline_namespaces
+[`private_repo`]: #private-repo
+
+[ALIASES]: https://www.doxygen.nl/manual/config.html#cfg_aliases
+[IMAGE_PATH]: https://www.doxygen.nl/manual/config.html#cfg_image_path
+[INTERNAL_DOCS]: https://www.doxygen.nl/manual/config.html#cfg_internal_docs
+[ENABLED_SECTIONS]: https://www.doxygen.nl/manual/config.html#cfg_enabled_sections
+[PREDEFINED]: https://www.doxygen.nl/manual/config.html#cfg_predefined
+[PROJECT_BRIEF]: https://www.doxygen.nl/manual/config.html#cfg_project_brief
+
+[EXAMPLE_PATH]: https://www.doxygen.nl/manual/config.html#cfg_example_path
+[EXAMPLE_RECURSIVE]: https://www.doxygen.nl/manual/config.html#cfg_example_recursive
+[EXAMPLE_PATTERNS]: https://www.doxygen.nl/manual/config.html#cfg_example_patterns
+[HTML_EXTRA_FILES]: https://www.doxygen.nl/manual/config.html#cfg_html_extra_files
+[IMAGE_PATH]: https://www.doxygen.nl/manual/config.html#cfg_image_path
+[M_FAVICON]: https://mcss.mosra.cz/documentation/doxygen/#configuration
+[GENERATE_TAGFILE]: https://www.doxygen.nl/manual/config.html#cfg_generate_tagfile
