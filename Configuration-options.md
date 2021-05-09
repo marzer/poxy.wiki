@@ -923,9 +923,13 @@ if this property is not explicitly specified in `poxy.toml`.
 [`sources.recursive_paths`]: #sources.recursive_paths
 [`sources.strip_includes`]: #sources.strip_includes
 [`sources.strip_paths`]: #sources.strip_paths
-[`sources']: #sources
-[`tagfiles']: #tagfiles
-[`warnings']: #warnings
+[`sources`]: #sources
+[`tagfiles`]: #tagfiles
+[`warnings`]: #warnings
+[`warnings.enabled`]: #warnings.enabled
+[`warnings.treat_as_errors`]: #warnings.treat_as_errors
+[`warnings.undocumented`]: #warnings.undocumented
+
 
 [ALIASES]: https://www.doxygen.nl/manual/config.html#cfg_aliases
 [ENABLED_SECTIONS]: https://www.doxygen.nl/manual/config.html#cfg_enabled_sections
