@@ -620,6 +620,99 @@ A table of nested options relating to Doxygen's discovery and handling of source
 
 <br><br>
 
+## `sources.extract_all`
+Default behaviour is to only emit documentation for explicitly documented symbols to encourage careful, selective
+documentation practices. Override this by setting `sources.extract_all` to `true`.
+
+#### Schema:
+A `boolean`
+
+#### Default:
+`false`
+
+#### Example:
+```toml
+[sources]
+extract_all = true
+```
+
+#### Related Doxygen options:
+[EXTRACT_ALL]
+
+#### Related m.css options:
+[M_SHOW_UNDOCUMENTED]
+
+<br><br>
+
+
+## `sources.paths`
+## `sources.recursive_paths`
+## `sources.patterns`
+
+Specifies the input paths and file path filter patterns used by Doxygen to discover documentation source files.
+Directories specified using `recursive_paths` are searched recursively, while those specified using `paths`
+are only subject to shallow searches.
+
+#### Schema:
+A single `string` or an array of `strings`.  
+
+#### Default:
+- `paths` and `recursive_paths`: No paths are specified by default.
+- `patterns`: `*.h`, `*.hh`, `*.hxx`, `*.hpp`, `*.h++`, `*.inc`, `*.markdown`, `*.md`, `*.dox`
+
+#### Example:
+```toml
+[sources]
+paths           = 'pages'
+recursive_paths = [ '../include' ]
+patterns        = [ '*.h' , '*.dox' ]
+```
+
+#### Related Doxygen options:
+[INPUT]  
+[FILE_PATTERNS]  
+[RECURSIVE]
+
+<br><br>
+
+## `sources.strip_paths`
+Specifies path prefixes to strip from file paths emitted in documentation.
+
+#### Schema:
+A single `string` or an array of `strings`.  
+
+#### Example:
+```toml
+[sources]
+strip_paths     = [ '../include' ]
+```
+
+#### Related Doxygen options:
+[STRIP_FROM_PATH]
+
+<br><br>
+
+## `sources.strip_includes`
+Specifies path prefixes to strip from `#include <path/to/header.h>` directives emitted in documentation.
+
+#### Schema:
+A single `string` or an array of `strings`.  
+
+#### Example:
+```toml
+[sources]
+strip_includes  = 'include/'
+```
+
+#### ℹ&#xFE0F; Note:
+This property is applied _after_ [`sources.strip_paths`]; the final rendered version of `#include` directives is a
+combination of both options.
+
+#### Related Doxygen options:
+[STRIP_FROM_INC_PATH]
+
+<br><br>
+
 ## `tagfiles`
 
 <br><br>
@@ -665,6 +758,12 @@ A table of nested options relating to the handling of warnings. See the specific
 [`navbar`]: #navbar
 [`private_repo`]: #private-repo
 [`show_includes`]: #show_includes
+[`sources.extract_all`]: #sources.extract_all
+[`sources.paths`]: #sources.paths
+[`sources.patterns`]: #sources.patterns
+[`sources.recursive_paths`]: #sources.recursive_paths
+[`sources.strip_includes`]: #sources.strip_includes
+[`sources.strip_paths`]: #sources.strip_paths
 [`sources']: #sources
 [`tagfiles']: #tagfiles
 [`warnings']: #warnings
@@ -674,16 +773,23 @@ A table of nested options relating to the handling of warnings. See the specific
 [EXAMPLE_PATH]: https://www.doxygen.nl/manual/config.html#cfg_example_path
 [EXAMPLE_PATTERNS]: https://www.doxygen.nl/manual/config.html#cfg_example_patterns
 [EXAMPLE_RECURSIVE]: https://www.doxygen.nl/manual/config.html#cfg_example_recursive
+[EXTRACT_ALL]: https://www.doxygen.nl/manual/config.html#cfg_extract_all
+[FILE_PATTERNS]: https://www.doxygen.nl/manual/config.html#cfg_file_patterns
 [GENERATE_TAGFILE]: https://www.doxygen.nl/manual/config.html#cfg_generate_tagfile
 [HTML_EXTRA_FILES]: https://www.doxygen.nl/manual/config.html#cfg_html_extra_files
 [IMAGE_PATH]: https://www.doxygen.nl/manual/config.html#cfg_image_path
 [IMAGE_PATH]: https://www.doxygen.nl/manual/config.html#cfg_image_path
+[INPUT]: https://www.doxygen.nl/manual/config.html#cfg_input
 [INTERNAL_DOCS]: https://www.doxygen.nl/manual/config.html#cfg_internal_docs
 [PREDEFINED]: https://www.doxygen.nl/manual/config.html#cfg_predefined
 [PROJECT_BRIEF]: https://www.doxygen.nl/manual/config.html#cfg_project_brief
 [PROJECT_LOGO]: https://www.doxygen.nl/manual/config.html#cfg_project_logo
 [PROJECT_NAME]: https://www.doxygen.nl/manual/config.html#cfg_project_name
+[RECURSIVE]: https://www.doxygen.nl/manual/config.html#cfg_recursive
+[STRIP_FROM_INC_PATH]: https://www.doxygen.nl/manual/config.html#cfg_strip_from_inc_path
+[STRIP_FROM_PATH]: https://www.doxygen.nl/manual/config.html#cfg_strip_from_path
 
 [M_FAVICON]: https://mcss.mosra.cz/documentation/doxygen/#configuration
 [M_LINKS_NAVBAR1]: https://mcss.mosra.cz/documentation/doxygen/#navbar-links
 [M_LINKS_NAVBAR2]: https://mcss.mosra.cz/documentation/doxygen/#navbar-links
+[M_SHOW_UNDOCUMENTED]: https://mcss.mosra.cz/documentation/doxygen/#showing-undocumented-symbols-and-files
