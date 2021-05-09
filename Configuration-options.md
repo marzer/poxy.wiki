@@ -542,7 +542,7 @@ explicitly specified in `poxy.toml`.
 <br><br>
 
 ## `navbar`
-Specifies which appear on the navbar of each HTML page.
+Specifies what appears on the navbar of each HTML page.
 
 #### Schema:
 A `string` or list of `strings`:
@@ -579,35 +579,47 @@ if you wish to change its position on the navbar.
 
 <br><br>
 
-## `navbar`
+## `private_repo`
+Specifies whether the Github repository for this project is private.
+
+#### Schema:
+A `boolean`.
+
+#### Default:
+`false`
+
+#### Example:
+```toml
+private_repo = false
+```
 
 <br><br>
 
-## `navbar`
+## `show_includes`
+Specifies whether `#include` directives should be shown in HTML pages.
+
+#### Schema:
+A `boolean`.
+
+#### Default:
+`true`
+
+#### Example:
+```toml
+show_includes = true
+```
 
 <br><br>
 
-## `navbar`
+## `sources`
 
 <br><br>
 
-## `navbar`
+## `tagfiles`
 
 <br><br>
 
-## `navbar`
-
-<br><br>
-
-## `navbar`
-
-<br><br>
-
-## `navbar`
-
-<br><br>
-
-## `navbar`
+## `warnings`
 
 [C++ feature test macros]: https://en.cppreference.com/w/cpp/feature_test
 
@@ -644,6 +656,10 @@ if you wish to change its position on the navbar.
 [`name`]: #name
 [`navbar`]: #navbar
 [`private_repo`]: #private-repo
+[`show_includes`]: #show_includes
+[`sources']: #sources
+[`tagfiles']: #tagfiles
+[`warnings']: #warnings
 
 [ALIASES]: https://www.doxygen.nl/manual/config.html#cfg_aliases
 [ENABLED_SECTIONS]: https://www.doxygen.nl/manual/config.html#cfg_enabled_sections
