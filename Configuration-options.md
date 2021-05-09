@@ -1,7 +1,8 @@
 Give toml++'s [poxy.toml](https://github.com/marzer/tomlplusplus/blob/master/docs/poxy.toml) a look if you just want a
 self-contained example to copy-and-paste from. Otherwise:
 
-----
+<br><br>
+
 ## `aliases`
 Doxygen `@command` aliases.  
 
@@ -18,9 +19,8 @@ A table containing `alias` => `substitution` mappings.
 **Related Doxygen option:**  
 [ALIASES](https://www.doxygen.nl/manual/config.html#cfg_aliases)
 
-<br>
+<br><br>
 
-----
 ## `autolinks`
 Adds additional automatic hotlinking beyond what Doxygen and tagfiles can provide alone.
 
@@ -35,9 +35,8 @@ A table containing `regex` => `uri` mappings. `uri` can be local or a fully-qual
 '(?:toml::)?node[_ ]views?'    = 'classtoml_1_1node__view.html'
 ```
 
-<br>
+<br><br>
 
-----
 ## `badges`
 Adds shields.io-style badges under your main page's banner image.
 
@@ -51,9 +50,8 @@ A table containing `description` => `[ image, uri ]` mappings. `image` can be lo
 'TOML v1.0.0' = [ 'badge-TOML.svg', 'https://toml.io/en/v1.0.0' ]
 ```
 
-<br>
+<br><br>
 
-----
 ## `cpp`
 Specifies the minimum C++ version your project targets. Effects:
 - Adds a badge under your main page's banner image
@@ -70,9 +68,8 @@ The current three-yearly C++ standard as if by `(current year - 2)`.
 cpp = 17
 ```
 
-<br>
+<br><br>
 
-----
 ## `defines`
 Specifies additional macros to pass to Doxygen's preprocessor. Also makes these definitions known to the syntax highlighter.
 
@@ -105,13 +102,10 @@ In addition to the [C++ feature test macros], Poxy automatically defines many 'b
 |`__has_cpp_attribute(...)` | 999999                               |
 |`__cplusplus`              | the standard value per [`cpp`](#cpp) |
 
-<br>
-
 Poxy will also use any `PREDEFINED` values it finds in neighbouring `Doxyfile` or `Doxyfile-mcss` files.
 
-<br>
+<br><br>
 
-----
 ## `description`
 A brief description of the project.
 
@@ -130,15 +124,13 @@ description = 'TOML for modern C++'
 Poxy will attempt to derive the value from neighbouring `Doxyfile` or `Doxyfile-mcss` files if this property is not
 explicitly specified in `poxy.toml`.
 
-<br>
+<br><br>
 
-----
 ## `examples`
 A table of nested options relating to example code sources. See the specific entries below.
 
-<br>
+<br><br>
 
-----
 ## `examples.paths`
 ## `examples.recursive_paths`
 ## `examples.patterns`
@@ -167,9 +159,8 @@ patterns        = [ '*.h' , '*.cpp' ]
 [EXAMPLE_RECURSIVE](https://www.doxygen.nl/manual/config.html#cfg_example_recursive)  
 [EXAMPLE_PATTERNS](https://www.doxygen.nl/manual/config.html#cfg_example_patterns)  
 
-<br>
+<br><br>
 
-----
 ## `extra_files`
 A list of local files to copy verbatim to the output `html` directory.
 
@@ -189,9 +180,8 @@ extra_files = [
 **Related Doxygen option:**  
 [HTML_EXTRA_FILES](https://www.doxygen.nl/manual/config.html#cfg_html_extra_files)  
 
-<br>
+<br><br>
 
-----
 ## `favicon`
 Path to the icon file to use as the HTML site's favicon.
 
@@ -206,9 +196,8 @@ favicon = 'images/favicon.ico'
 **Related m.css option:**  
 [M_FAVICON](https://mcss.mosra.cz/documentation/doxygen/#configuration)  
 
-<br>
+<br><br>
 
-----
 ## `generate_tagfile`
 Specifies whether a doxygen tagfile should be generated and linked to in HTML page footers.
 
@@ -226,9 +215,8 @@ generate_tagfile = true
 **Related Doxygen option:**  
 [GENERATE_TAGFILE](https://www.doxygen.nl/manual/config.html#cfg_generate_tagfile)  
 
-<br>
+<br><br>
 
-----
 ## `github`
 Specifies the github repository the project relates to. Effects:
 - Adds a "GitHub" link to the navbar
