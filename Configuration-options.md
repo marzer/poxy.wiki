@@ -16,7 +16,7 @@ A table containing `alias` => `substitution` mappings.
 'make_link{2}' = '<a href="\1">\2</a>'
 ```
 
-#### Related Doxygen option:
+#### Related Doxygen options:
 [ALIASES]
 
 <br><br>
@@ -247,7 +247,7 @@ In addition to the [C++ feature test macros], Poxy automatically defines many 'b
 
 Poxy will also use any `PREDEFINED` values it finds in neighbouring `Doxyfile` or `Doxyfile-mcss` files.
 
-#### Related Doxygen option:
+#### Related Doxygen options:
 [PREDEFINED]
 
 <br><br>
@@ -267,7 +267,7 @@ description = 'TOML for modern C++'
 Poxy will attempt to derive the value from neighbouring `Doxyfile` or `Doxyfile-mcss` files if this property is not
 explicitly specified in `poxy.toml`.
 
-#### Related Doxygen option:
+#### Related Doxygen options:
 [PROJECT_BRIEF]
 
 <br><br>
@@ -323,7 +323,7 @@ extra_files = [
 ]
 ```
 
-#### Related Doxygen option:
+#### Related Doxygen options:
 [HTML_EXTRA_FILES]
 
 <br><br>
@@ -358,7 +358,7 @@ A `boolean`.
 generate_tagfile = true
 ```
 
-#### Related Doxygen option:
+#### Related Doxygen options:
 [GENERATE_TAGFILE]
 
 <br><br>
@@ -474,50 +474,192 @@ internal_docs = false
 ```
 
 #### Related Doxygen options:
+[ENABLED_SECTIONS]  
 [INTERNAL_DOCS]
-[ENABLED_SECTIONS]
+
+<br><br>
+
+## `license`
+Specifies the license used by the project. Effects:
+- Adds a license link to the HTML page footer
+- Adds a badge under your main page's banner image
+
+#### Schema:
+An `[ SDPX, uri ]` pair.
+`uri` can be local or a fully-qualified external link.
+
+#### Example:
+```toml
+license = [ 'MIT', https://github.com/marzer/tomlplusplus/blob/master/LICENSE ]
+```
+
+<br><br>
+
+## `logo`
+Specifies the project logo image to feature in the HTML navbar.
+
+#### Schema:
+A `string`.
+
+#### Example:
+logo = 'images/logo.png'
+
+#### Related Doxygen options:
+[PROJECT_LOGO]
+
+<br><br>
+
+## `meta_tags`
+Specifies addititional `<meta>` tags to add to the generated HTML `<head>`.
+
+#### Schema:
+A table of `name` => `content` mappings, where `content` may be a `string` or an `integer`.
+
+#### Example:
+[meta_tags]
+'google-site-verification' = 'kjnwnkj234njk324wefknsdf'
+
+<br><br>
+
+## `name`
+The name of the project.
+
+#### Schema:
+A `string`.
+
+#### Example:
+```toml
+name = 'toml++'
+```
+
+#### ℹ&#xFE0F; Note:
+Poxy will attempt to derive the value from neighbouring `Doxyfile` or `Doxyfile-mcss` files if this property is not
+explicitly specified in `poxy.toml`.
+
+#### Related Doxygen options:
+[PROJECT_NAME]
+
+<br><br>
+
+## `navbar`
+Specifies which appear on the navbar of each HTML page.
+
+#### Schema:
+A `string` or list of `strings`:
+| Value | Links to |
+|-|-|
+| `annotated` | Same as `classes` |
+| `classes` | Project class and struct index page |
+| `files` | Project file hierarchy index page (per Doxygen's `@file` command ) |
+| `github` | Project github repository (per config option [`github`]). |
+| `groups` | Index of function and type groups created using `@addgroup`, `@ingroup`, etc. |
+| `modules` | Same as `groups` |
+| `namespaces` | Project namespace index page |
+| `pages` | Index of articles created using `@mainpage`, `@page`, etc. |
+| `<a href=""></a>` | Custom anchor tags can be added directly. |
+
+#### Default:
+`files`, `groups`, `namespaces`, `classes` and `github` (if a repository is specified).
+
+#### Example
+```toml
+navbar = [
+    'namespaces',
+    'classes'
+]
+```
+
+#### ℹ&#xFE0F; Note:
+The `github` link is always added for you if you specify a repository, though you can explicitly specify it yourself
+if you wish to change its position on the navbar.
+
+#### Related m.css options:
+[M_LINKS_NAVBAR1]  
+[M_LINKS_NAVBAR2]
+
+<br><br>
+
+## `navbar`
+
+<br><br>
+
+## `navbar`
+
+<br><br>
+
+## `navbar`
+
+<br><br>
+
+## `navbar`
+
+<br><br>
+
+## `navbar`
+
+<br><br>
+
+## `navbar`
+
+<br><br>
+
+## `navbar`
+
+<br><br>
+
+## `navbar`
 
 [C++ feature test macros]: https://en.cppreference.com/w/cpp/feature_test
 
 [`aliases`]: #aliases
 [`autolinks`]: #autolinks
 [`badges`]: #badges
-[`code`]: #code
 [`code.enums`]: #code.enums
 [`code.macros`]: #code.macros
 [`code.namespaces`]: #code.namespaces
 [`code.numeric_literals`]: #code.numeric_literals
 [`code.string_literals`]: #code.string_literals
 [`code.types`]: #code.types
+[`code`]: #code
 [`cpp`]: #cpp
 [`defines`]: #defines
 [`description`]: #description
-[`examples`]: #examples
 [`examples.paths`]: #examples.paths
-[`examples.recursive_paths`]: #examples.recursive_paths
 [`examples.patterns`]: #examples.patterns
+[`examples.recursive_paths`]: #examples.recursive_paths
+[`examples`]: #examples
 [`extra_files`]: #extra_files
 [`favicon`]: #favicon
 [`generate_tagfile`]: #generate_tagfile
 [`github`]: #github
-[`images`]: #images
 [`images.paths`]: #images.paths
 [`images.recursive_paths`]: #images.recursive_paths
+[`images`]: #images
 [`implementation_headers`]: #implementation_headers
 [`inline_namespaces`]: #inline_namespaces
+[`internal_docs`]: #internal_docs
+[`license`]: #license
+[`logo`]: #logo
+[`meta_tags`]: #meta_tags
+[`name`]: #name
+[`navbar`]: #navbar
 [`private_repo`]: #private-repo
 
 [ALIASES]: https://www.doxygen.nl/manual/config.html#cfg_aliases
-[IMAGE_PATH]: https://www.doxygen.nl/manual/config.html#cfg_image_path
-[INTERNAL_DOCS]: https://www.doxygen.nl/manual/config.html#cfg_internal_docs
 [ENABLED_SECTIONS]: https://www.doxygen.nl/manual/config.html#cfg_enabled_sections
-[PREDEFINED]: https://www.doxygen.nl/manual/config.html#cfg_predefined
-[PROJECT_BRIEF]: https://www.doxygen.nl/manual/config.html#cfg_project_brief
-
 [EXAMPLE_PATH]: https://www.doxygen.nl/manual/config.html#cfg_example_path
-[EXAMPLE_RECURSIVE]: https://www.doxygen.nl/manual/config.html#cfg_example_recursive
 [EXAMPLE_PATTERNS]: https://www.doxygen.nl/manual/config.html#cfg_example_patterns
+[EXAMPLE_RECURSIVE]: https://www.doxygen.nl/manual/config.html#cfg_example_recursive
+[GENERATE_TAGFILE]: https://www.doxygen.nl/manual/config.html#cfg_generate_tagfile
 [HTML_EXTRA_FILES]: https://www.doxygen.nl/manual/config.html#cfg_html_extra_files
 [IMAGE_PATH]: https://www.doxygen.nl/manual/config.html#cfg_image_path
+[IMAGE_PATH]: https://www.doxygen.nl/manual/config.html#cfg_image_path
+[INTERNAL_DOCS]: https://www.doxygen.nl/manual/config.html#cfg_internal_docs
+[PREDEFINED]: https://www.doxygen.nl/manual/config.html#cfg_predefined
+[PROJECT_BRIEF]: https://www.doxygen.nl/manual/config.html#cfg_project_brief
+[PROJECT_LOGO]: https://www.doxygen.nl/manual/config.html#cfg_project_logo
+[PROJECT_NAME]: https://www.doxygen.nl/manual/config.html#cfg_project_name
+
 [M_FAVICON]: https://mcss.mosra.cz/documentation/doxygen/#configuration
-[GENERATE_TAGFILE]: https://www.doxygen.nl/manual/config.html#cfg_generate_tagfile
+[M_LINKS_NAVBAR1]: https://mcss.mosra.cz/documentation/doxygen/#navbar-links
+[M_LINKS_NAVBAR2]: https://mcss.mosra.cz/documentation/doxygen/#navbar-links
