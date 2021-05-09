@@ -490,7 +490,7 @@ An `[ SDPX, uri ]` pair.
 
 #### Example:
 ```toml
-license = [ 'MIT', https://github.com/marzer/tomlplusplus/blob/master/LICENSE ]
+license = [ 'MIT', 'https://github.com/marzer/tomlplusplus/blob/master/LICENSE' ]
 ```
 
 <br><br>
@@ -502,7 +502,9 @@ Specifies the project logo image to feature in the HTML navbar.
 A `string`.
 
 #### Example:
+```toml
 logo = 'images/logo.png'
+```
 
 #### Related Doxygen options:
 [PROJECT_LOGO]
@@ -516,8 +518,10 @@ Specifies addititional `<meta>` tags to add to the generated HTML `<head>`.
 A table of `name` => `content` mappings, where `content` may be a `string` or an `integer`.
 
 #### Example:
+```toml
 [meta_tags]
 'google-site-verification' = 'kjnwnkj234njk324wefknsdf'
+```
 
 <br><br>
 
@@ -545,7 +549,7 @@ explicitly specified in `poxy.toml`.
 Specifies what appears on the navbar of each HTML page.
 
 #### Schema:
-A `string` or list of `strings`:
+A single `string` or list of `strings`:
 | Value | Links to |
 |-|-|
 | `annotated` | Same as `classes` |
@@ -570,7 +574,7 @@ navbar = [
 ```
 
 #### ℹ&#xFE0F; Note:
-The `github` link is always added for you if you specify a repository, though you can explicitly specify it yourself
+The `github` link is always added if a repository is specified, though you can explicitly specify it yourself
 if you wish to change its position on the navbar.
 
 #### Related m.css options:
@@ -612,6 +616,7 @@ show_includes = true
 <br><br>
 
 ## `sources`
+A table of nested options relating to Doxygen's discovery and handling of source files. See the specific entries below.
 
 <br><br>
 
@@ -620,6 +625,9 @@ show_includes = true
 <br><br>
 
 ## `warnings`
+A table of nested options relating to the handling of warnings. See the specific entries below.
+
+<br><br>
 
 [C++ feature test macros]: https://en.cppreference.com/w/cpp/feature_test
 
