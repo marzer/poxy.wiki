@@ -1,10 +1,8 @@
-# `poxy.toml` options
-
 Give toml++'s [poxy.toml](https://github.com/marzer/tomlplusplus/blob/master/docs/poxy.toml) a look if you just want a
 self-contained example to copy-and-paste from. Otherwise:
 
 ----
-### `aliases`
+## `aliases`
 Doxygen `@command` aliases.  
 
 **Schema:**  
@@ -23,7 +21,7 @@ A table containing `alias` => `substitution` mappings.
 <br>
 
 ----
-### `autolinks`
+## `autolinks`
 Adds additional automatic hotlinking beyond what Doxygen and tagfiles can provide alone.
 
 **Schema:**  
@@ -40,7 +38,7 @@ A table containing `regex` => `uri` mappings. `uri` can be local or a fully-qual
 <br>
 
 ----
-### `badges`
+## `badges`
 Adds shields.io-style badges under your main page's banner image.
 
 **Schema:**  
@@ -56,7 +54,7 @@ A table containing `description` => `[ image, uri ]` mappings. `image` can be lo
 <br>
 
 ----
-### `cpp`
+## `cpp`
 Specifies the minimum C++ version your project targets. Effects:
 - Adds a badge under your main page's banner image
 - Dictates which [C++ feature test macros] are fed to Doxygen's preprocessor
@@ -75,7 +73,7 @@ cpp = 17
 <br>
 
 ----
-### `defines`
+## `defines`
 Specifies additional macros to pass to Doxygen's preprocessor. Also makes these definitions known to the syntax highlighter.
 
 **Schema:**  
@@ -114,7 +112,7 @@ Poxy will also use any `PREDEFINED` values it finds in neighbouring `Doxyfile` o
 <br>
 
 ----
-### `description`
+## `description`
 A brief description of the project.
 
 **Schema:**  
@@ -135,15 +133,15 @@ explicitly specified in `poxy.toml`.
 <br>
 
 ----
-### `examples`
+## `examples`
 A table of nested options relating to example code sources. See the specific entries below.
 
 <br>
 
 ----
-### `examples.paths`
-### `examples.recursive_paths`
-### `examples.patterns`
+## `examples.paths`
+## `examples.recursive_paths`
+## `examples.patterns`
 
 Specifies the input paths and file path filter patterns used by Doxygen to discover example code specified using
 `@include`, `@snippet`, etc. Directories specified using `recursive_paths` are searched recursively, while those
@@ -172,7 +170,7 @@ patterns        = [ '*.h' , '*.cpp' ]
 <br>
 
 ----
-### `extra_files`
+## `extra_files`
 A list of local files to copy verbatim to the output `html` directory.
 
 **Schema:**  
@@ -194,7 +192,7 @@ extra_files = [
 <br>
 
 ----
-### `favicon`
+## `favicon`
 Path to the icon file to use as the HTML site's favicon.
 
 **Schema:**  
@@ -211,7 +209,7 @@ favicon = 'images/favicon.ico'
 <br>
 
 ----
-### `generate_tagfile`
+## `generate_tagfile`
 Specifies whether a doxygen tagfile should be generated and linked to in HTML page footers.
 
 **Schema:**  
@@ -231,7 +229,7 @@ generate_tagfile = true
 <br>
 
 ----
-### `github`
+## `github`
 Specifies the github repository the project relates to. Effects:
 - Adds a "GitHub" link to the navbar
 - Adds "GitHub" and "Report an issue" links to the page footer
