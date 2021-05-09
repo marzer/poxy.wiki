@@ -1,5 +1,6 @@
-Give toml++'s [poxy.toml](https://github.com/marzer/tomlplusplus/blob/master/docs/poxy.toml) a look if you just want a
-self-contained example to copy-and-paste from. Otherwise:
+If you're just looking for a self-contained example to copy and paste from: give toml++'s [poxy.toml](https://github.com/marzer/tomlplusplus/blob/master/docs/poxy.toml) a look.
+
+Otherwise, read on!
 
 <br><br>
 
