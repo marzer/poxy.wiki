@@ -9,7 +9,6 @@
     + [code_blocks.string_literals]
     + [code_blocks.types]
 - [cpp]
-- [defines]
 - [description]
 - [examples]
     + [examples.paths]
@@ -27,6 +26,7 @@
 - [internal_docs]
 - [license]
 - [logo]
+- [macros]
 - [meta_tags]
 - [name]
 - [navbar]
@@ -144,7 +144,7 @@ macros = [ 'TOML_[A-Z0-9_]+?', 'print_value' ]
 
 #### ℹ&#xFE0F; Notes:
 You generally do not need to add macros from your own code or [C++ feature test macros] since Poxy does this for
-you. That being said, given library-specific defines tend to be 'namespaced' using a common prefix, a catch-all regex
+you. That being said, given library-specific macros tend to be 'namespaced' using a common prefix, a catch-all regex
 can be a useful future-proofing mechanism.
 
 <br><br>
@@ -244,42 +244,6 @@ The current three-yearly C++ standard as if by `(current year - 2)`.
 ```toml
 cpp = 17
 ```
-
-<br><br>
-
-## `defines`
-Specifies additional macros to pass to Doxygen's preprocessor. Also makes these definitions known to the syntax highlighter.
-
-#### Schema:
-A table containing `macro` => `expansion` mappings.
-
-#### Example:
-```toml
-[defines]
-'TOML_ASYMMETRICAL_EQUALITY_OPS(...)' = 'static_assert(true)'
-'TOML_ABI_NAMESPACE_START(...)'       = 'static_assert(true)'
-'TOML_ABI_NAMESPACE_BOOL(...)'        = 'static_assert(true)'
-```
-
-#### ℹ&#xFE0F; Notes:
-In addition to the [C++ feature test macros], Poxy automatically defines many 'built-in' macros for you:
-| macro                     | expansion                            |
-|---------------------------|--------------------------------------|
-|`NDEBUG`                   | 1                                    |
-|`DOXYGEN`                  | 1                                    |
-|`__DOXYGEN__`              | 1                                    |
-|`__doxygen__`              | 1                                    |
-|`__POXY__`                 | 1                                    |
-|`__poxy__`                 | 1                                    |
-|`__has_include(...)`       | 0                                    |
-|`__has_attribute(...)`     | 0                                    |
-|`__has_cpp_attribute(...)` | 999999                               |
-|`__cplusplus`              | the standard value per [`cpp`](#cpp) |
-
-Poxy will also use any `PREDEFINED` values it finds in neighbouring `Doxyfile` or `Doxyfile-mcss` files.
-
-#### Related Doxygen options:
-[PREDEFINED]
 
 <br><br>
 
@@ -547,6 +511,42 @@ if this property is not explicitly specified in `poxy.toml`.
 
 #### Related Doxygen options:
 [PROJECT_LOGO]
+
+<br><br>
+
+## `macros`
+Specifies additional macros to pass to Doxygen's preprocessor. Also makes these definitions known to the syntax highlighter.
+
+#### Schema:
+A table containing `macro` => `expansion` mappings.
+
+#### Example:
+```toml
+[macros]
+'TOML_ASYMMETRICAL_EQUALITY_OPS(...)' = 'static_assert(true)'
+'TOML_ABI_NAMESPACE_START(...)'       = 'static_assert(true)'
+'TOML_ABI_NAMESPACE_BOOL(...)'        = 'static_assert(true)'
+```
+
+#### ℹ&#xFE0F; Notes:
+In addition to the [C++ feature test macros], Poxy automatically defines many 'built-in' macros for you:
+| macro                     | expansion                            |
+|---------------------------|--------------------------------------|
+|`NDEBUG`                   | 1                                    |
+|`DOXYGEN`                  | 1                                    |
+|`__DOXYGEN__`              | 1                                    |
+|`__doxygen__`              | 1                                    |
+|`__POXY__`                 | 1                                    |
+|`__poxy__`                 | 1                                    |
+|`__has_include(...)`       | 0                                    |
+|`__has_attribute(...)`     | 0                                    |
+|`__has_cpp_attribute(...)` | 999999                               |
+|`__cplusplus`              | the standard value per [`cpp`](#cpp) |
+
+Poxy will also use any `PREDEFINED` values it finds in neighbouring `Doxyfile` or `Doxyfile-mcss` files.
+
+#### Related Doxygen options:
+[PREDEFINED]
 
 <br><br>
 
@@ -870,7 +870,7 @@ if this property is not explicitly specified in `poxy.toml`.
 [`code_blocks.types`]: #code_blockstypes
 [`code_blocks`]: #code_blocks
 [`cpp`]: #cpp
-[`defines`]: #defines
+[`defines`]: #macros
 [`description`]: #description
 [`examples.paths`]: #examplespaths
 [`examples.patterns`]: #examplespatterns
@@ -888,6 +888,7 @@ if this property is not explicitly specified in `poxy.toml`.
 [`internal_docs`]: #internal_docs
 [`license`]: #license
 [`logo`]: #logo
+[`macros`]: #macros
 [`meta_tags`]: #meta_tags
 [`name`]: #name
 [`navbar`]: #navbar
@@ -917,7 +918,7 @@ if this property is not explicitly specified in `poxy.toml`.
 [code_blocks.types]: #code_blockstypes
 [code_blocks]: #code_blocks
 [cpp]: #cpp
-[defines]: #defines
+[defines]: #macros
 [description]: #description
 [examples.paths]: #examplespaths
 [examples.patterns]: #examplespatterns
@@ -935,6 +936,7 @@ if this property is not explicitly specified in `poxy.toml`.
 [internal_docs]: #internal_docs
 [license]: #license
 [logo]: #logo
+[macros]: #macros
 [meta_tags]: #meta_tags
 [name]: #name
 [navbar]: #navbar
