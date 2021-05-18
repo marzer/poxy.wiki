@@ -1,4 +1,5 @@
 - [aliases]
+- [author]
 - [autolinks]
 - [badges]
 - [code_blocks]
@@ -31,6 +32,7 @@
 - [name]
 - [navbar]
 - [private_repo]
+- [robots]
 - [show_includes]
 - [sources]
     + [sources.extract_all]
@@ -62,6 +64,19 @@ A table containing `alias` => `substitution` mappings.
 
 #### Related Doxygen options:
 [ALIASES]
+
+<br><br>
+
+## `author`
+The author of the project.
+
+#### Schema:
+A `string`.
+
+#### Example:
+```toml
+author = 'Mark Gillard'
+```
 
 <br><br>
 
@@ -635,6 +650,22 @@ private_repo = false
 
 <br><br>
 
+## `robots`
+Specifies whether search 'bots' and webcrawlers should interact with the generated HTML.
+
+#### Schema:
+A `boolean`.
+
+#### Default:
+`true`
+
+#### Example:
+```toml
+robots = true
+```
+
+<br><br>
+
 ## `show_includes`
 Specifies whether `#include` directives should be shown in HTML pages.
 
@@ -860,6 +891,7 @@ if this property is not explicitly specified in `poxy.toml`.
 [C++ feature test macros]: https://en.cppreference.com/w/cpp/feature_test
 
 [`aliases`]: #aliases
+[`author`]: #author
 [`autolinks`]: #autolinks
 [`badges`]: #badges
 [`code_blocks.enums`]: #code_blocksenums
@@ -893,6 +925,7 @@ if this property is not explicitly specified in `poxy.toml`.
 [`name`]: #name
 [`navbar`]: #navbar
 [`private_repo`]: #private_repo
+[`robots`]: #robots
 [`show_includes`]: #show_includes
 [`sources.extract_all`]: #sourcesextract_all
 [`sources.paths`]: #sourcespaths
@@ -908,6 +941,7 @@ if this property is not explicitly specified in `poxy.toml`.
 [`warnings.undocumented`]: #warningsundocumented
 
 [aliases]: #aliases
+[author]: #author
 [autolinks]: #autolinks
 [badges]: #badges
 [code_blocks.enums]: #code_blocksenums
@@ -941,6 +975,7 @@ if this property is not explicitly specified in `poxy.toml`.
 [name]: #name
 [navbar]: #navbar
 [private_repo]: #private_repo
+[robots]: #robots
 [show_includes]: #show_includes
 [sources.extract_all]: #sourcesextract_all
 [sources.paths]: #sourcespaths
