@@ -42,12 +42,13 @@
     + [sources.strip_paths]
     + [sources.strip_includes]
 - [tagfiles]
+- [theme]
 - [warnings]
     + [warnings.enabled]
     + [warnings.treat_as_errors]
     + [warnings.undocumented]
 
-<br>
+<br> <!-- ========================================================================================================== -->
 
 ## `aliases`
 Doxygen `@command` aliases.  
@@ -65,7 +66,7 @@ A table containing `alias` &rArr; `substitution` mappings.
 #### Related Doxygen options:
 [ALIASES]
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `author`
 The author of the project.
@@ -78,7 +79,7 @@ A `string`.
 author = 'Mark Gillard'
 ```
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `autolinks`
 Adds additional automatic hotlinking beyond what Doxygen and tagfiles can provide alone.
@@ -94,7 +95,7 @@ A table containing `regex` &rArr; `uri` mappings. `uri` can be local or a fully-
 '(?:toml::)?node[_ ]views?'    = 'classtoml_1_1node__view.html'
 ```
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `badges`
 Adds shields.io-style badges under your main page's banner image.
@@ -109,12 +110,12 @@ A table containing `description` &rArr; `[ image, uri ]` mappings. `image` can b
 'TOML v1.0.0' = [ 'badge-TOML.svg', 'https://toml.io/en/v1.0.0' ]
 ```
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `code_blocks`
 A table of nested options for improving how `<code>` blocks are rendered as HTML. See the specific entries below.
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `code_blocks.enums`
 Injects additional enum values into the syntax highligher.
@@ -143,7 +144,7 @@ enums = [ 'magic::values::[a-zA-Z]+' ]
 #### ℹ&#xFE0F; Notes:
 You do not need to add enum values from your own code or from the C++ standard library; Poxy does this for you.
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `code_blocks.macros`
 Injects additional preprocessor macro `#defines` into the syntax highlighter.
@@ -162,7 +163,7 @@ You generally do not need to add macros from your own code or [C++ feature test 
 you. That being said, given library-specific macros tend to be 'namespaced' using a common prefix, a catch-all regex
 can be a useful future-proofing mechanism.
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `code_blocks.namespaces`
 Injects additional namespaces into the syntax highlighter.
@@ -185,7 +186,7 @@ namespaces = [ 'magic(::more_magic)?' ]
 #### ℹ&#xFE0F; Notes:
 You do not need to add namespaces from your own code or from the C++ standard library; Poxy does this for you.
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `code_blocks.numeric_literals`
 Injects additional numeric literal operators into the syntax highlighter.
@@ -205,7 +206,7 @@ constexpr uint64_t operator"" _u64 (unsigned long long n) noexcept
 numeric_literals = [ '_u64' ]
 ```
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `code_blocks.string_literals`
 Injects additional string literal operators into the syntax highlighter.
@@ -225,7 +226,7 @@ void operator"" _print(const char* str)
 string_literals = [ '_print' ]
 ```
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `code_blocks.types`
 Injects additional typenames into the syntax highlighter.
@@ -242,7 +243,7 @@ types = [ 'my::namespace::(foo|bar)' ]
 #### ℹ&#xFE0F; Notes:
 You do not need to add typenames from your own code or from the C++ standard library; Poxy does this for you.
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `cpp`
 Specifies the minimum C++ version your project targets. Effects:
@@ -260,7 +261,7 @@ The current three-yearly C++ standard as if by `(current year - 2)`.
 cpp = 17
 ```
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `description`
 A brief description of the project.
@@ -280,12 +281,12 @@ property is not explicitly specified in `poxy.toml`.
 #### Related Doxygen options:
 [PROJECT_BRIEF]
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `examples`
 A table of nested options relating to Doxygen's discovery of example code for `@include`, `@snippet`, et cetera. See the specific entries below.
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `examples.paths`
 ## `examples.recursive_paths`
@@ -318,7 +319,7 @@ Poxy will merge these paths with those specified as `EXAMPLE_PATH` in neighbouri
 [EXAMPLE_RECURSIVE]  
 [EXAMPLE_PATTERNS]  
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `extra_files`
 A list of local files to copy verbatim to the output `html` directory.
@@ -339,7 +340,7 @@ extra_files = [
 #### Related Doxygen options:
 [HTML_EXTRA_FILES]
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `favicon`
 Path to the icon file to use as the HTML site's favicon.
@@ -355,7 +356,7 @@ favicon = 'images/favicon.ico'
 #### Related m.css option:
 [M_FAVICON]
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `generate_tagfile`
 Specifies whether a doxygen tagfile should be generated and linked to in HTML page footers.
@@ -374,7 +375,7 @@ generate_tagfile = true
 #### Related Doxygen options:
 [GENERATE_TAGFILE]
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `github`
 Specifies the github repository the project relates to. Effects:
@@ -390,13 +391,13 @@ A GitHub `user/repository` string.
 github = 'marzer/tomlplusplus'
 ```
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `images`
 A table of nested options relating to Doxygen's discovery of image files for the `@image` command.
 See the specific entries below.
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `images.paths`
 ## `images.recursive_paths`
@@ -420,7 +421,7 @@ Poxy will merge these paths with those specified as `IMAGE_PATH` in neighbouring
 #### Related Doxygen options:
 [IMAGE_PATH]
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `implementation_headers`
 Folds documentation from internal implementation headers up into the public header they support.
@@ -449,7 +450,7 @@ actually from `strings.h`:
 ]
 ```
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `inline_namespaces`
 Tells Doxygen which namespaces are `inline namespaces`, since older versions of Doxygen would lose this information.
@@ -465,7 +466,7 @@ inline_namespaces = [ 'toml::literals' ]
 #### ℹ&#xFE0F; Notes:
 This property is unnecessary if you're using Doxygen 1.8.19 or later.
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `internal_docs`
 Specifies that the documentation generated from this config file is 'internal'. Effects:
@@ -491,7 +492,7 @@ internal_docs = false
 [ENABLED_SECTIONS]  
 [INTERNAL_DOCS]
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `license`
 Specifies the license used by the project. Effects:
@@ -507,7 +508,7 @@ An `[ SDPX, uri ]` pair.
 license = [ 'MIT', 'https://github.com/marzer/tomlplusplus/blob/master/LICENSE' ]
 ```
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `logo`
 Specifies the project logo image to feature in the HTML navbar.
@@ -527,7 +528,7 @@ if this property is not explicitly specified in `poxy.toml`.
 #### Related Doxygen options:
 [PROJECT_LOGO]
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `macros`
 Specifies additional macros to pass to Doxygen's preprocessor. Also makes these definitions known to the syntax highlighter.
@@ -563,7 +564,7 @@ Poxy will also use any `PREDEFINED` values it finds in neighbouring `Doxyfile` o
 #### Related Doxygen options:
 [PREDEFINED]
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `meta_tags`
 Specifies addititional `<meta>` tags to add to the generated HTML `<head>`.
@@ -577,7 +578,7 @@ A table of `name` &rArr; `content` mappings, where `content` may be a `string` o
 'google-site-verification' = 'kjnwnkj234njk324wefknsdf'
 ```
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `name`
 The name of the project.
@@ -597,7 +598,7 @@ if this property is not explicitly specified in `poxy.toml`.
 #### Related Doxygen options:
 [PROJECT_NAME]
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `navbar`
 Specifies what appears on the navbar of each HTML page.
@@ -632,7 +633,7 @@ if you wish to change its position on the navbar.
 [M_LINKS_NAVBAR1]  
 [M_LINKS_NAVBAR2]
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `private_repo`
 Specifies whether the Github repository for this project is private.
@@ -648,7 +649,7 @@ A `boolean`.
 private_repo = false
 ```
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `robots`
 Specifies whether search 'bots' and webcrawlers should interact with the generated HTML.
@@ -664,7 +665,7 @@ A `boolean`.
 robots = true
 ```
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `show_includes`
 Specifies whether `#include` directives should be shown in HTML pages.
@@ -680,12 +681,12 @@ A `boolean`.
 show_includes = true
 ```
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `sources`
 A table of nested options relating to Doxygen's discovery and handling of source files. See the specific entries below.
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `sources.extract_all`
 Default behaviour is to only emit documentation for explicitly documented symbols to encourage careful, selective
@@ -709,7 +710,7 @@ extract_all = true
 #### Related m.css options:
 [M_SHOW_UNDOCUMENTED]
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 
 ## `sources.paths`
@@ -743,7 +744,7 @@ Poxy will merge these paths with those specified as `INPUT` in neighbouring `Dox
 [FILE_PATTERNS]  
 [RECURSIVE]
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `sources.strip_paths`
 Specifies path prefixes to strip from file paths emitted in documentation.
@@ -763,7 +764,7 @@ Poxy will merge these values with those specified as `STRIP_FROM_PATH` in neighb
 #### Related Doxygen options:
 [STRIP_FROM_PATH]
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `sources.strip_includes`
 Specifies path prefixes to strip from `#include <path/to/header.h>` directives emitted in documentation.
@@ -784,7 +785,7 @@ combination of both options.
 #### Related Doxygen options:
 [STRIP_FROM_INC_PATH]
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `tagfiles`
 Specifies additional tagfiles for Doxygen to use during documentation generation.
@@ -805,12 +806,33 @@ You don't need to apply the C++ standard library tagfile from cppreference.com; 
 #### Related Doxygen options:
 [TAGFILES]
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
+
+## `theme`
+Specifies the CSS theme to use in the generated HTML pages.
+
+#### Schema:
+A `string`. May be one of the following values:
+- `light`
+- `dark`
+
+#### Default:
+`dark`
+
+#### Example:
+```toml
+theme = 'light'
+```
+
+#### Related m.css options:
+[M_THEME_COLOR]
+
+<br><br> <!-- ====================================================================================================== -->
 
 ## `warnings`
 A table of nested options relating to the handling of warnings. See the specific entries below.
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `warnings.enabled`
 Controls the emission of all warnings.
@@ -834,7 +856,7 @@ if this property is not explicitly specified in `poxy.toml`.
 #### Related Doxygen options:
 [WARNINGS]
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `warnings.treat_as_errors`
 Specifies whether warnings should be treated as errors and cause Poxy to exit with an error code.
@@ -861,7 +883,7 @@ The command-line option always takes precedence over config files.
 #### Related Doxygen options:
 [WARN_AS_ERROR]
 
-<br><br>
+<br><br> <!-- ====================================================================================================== -->
 
 ## `warnings.undocumented`
 Specifies if undocumented classes, types, defines etc. should cause Doxygen to emit warnings.
@@ -885,8 +907,7 @@ if this property is not explicitly specified in `poxy.toml`.
 #### Related Doxygen options:
 [WARN_IF_UNDOCUMENTED]
 
-
-
+<!-- =============================================================================================================== -->
 
 [C++ feature test macros]: https://en.cppreference.com/w/cpp/feature_test
 
@@ -935,6 +956,7 @@ if this property is not explicitly specified in `poxy.toml`.
 [`sources.strip_paths`]: #sourcesstrip_paths
 [`sources`]: #sources
 [`tagfiles`]: #tagfiles
+[`theme`]: #theme
 [`warnings`]: #warnings
 [`warnings.enabled`]: #warningsenabled
 [`warnings.treat_as_errors`]: #warningstreat_as_errors
@@ -985,6 +1007,7 @@ if this property is not explicitly specified in `poxy.toml`.
 [sources.strip_paths]: #sourcesstrip_paths
 [sources]: #sources
 [tagfiles]: #tagfiles
+[theme]: #theme
 [warnings]: #warnings
 [warnings.enabled]: #warningsenabled
 [warnings.treat_as_errors]: #warningstreat_as_errors
@@ -1020,3 +1043,4 @@ if this property is not explicitly specified in `poxy.toml`.
 [M_LINKS_NAVBAR1]: https://mcss.mosra.cz/documentation/doxygen/#navbar-links
 [M_LINKS_NAVBAR2]: https://mcss.mosra.cz/documentation/doxygen/#navbar-links
 [M_SHOW_UNDOCUMENTED]: https://mcss.mosra.cz/documentation/doxygen/#showing-undocumented-symbols-and-files
+[M_THEME_COLOR]: https://mcss.mosra.cz/documentation/doxygen/#theme-selection
