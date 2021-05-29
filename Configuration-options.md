@@ -53,7 +53,7 @@
 Doxygen `@command` aliases.  
 
 #### Schema:
-A table containing `alias` &rarr; `substitution` mappings.
+A table containing `alias` &rArr; `substitution` mappings.
 
 #### Example:
 ```toml
@@ -84,7 +84,7 @@ author = 'Mark Gillard'
 Adds additional automatic hotlinking beyond what Doxygen and tagfiles can provide alone.
 
 #### Schema:
-A table containing `regex` &rarr; `uri` mappings. `uri` can be local or a fully-qualified external link.
+A table containing `regex` &rArr; `uri` mappings. `uri` can be local or a fully-qualified external link.
 
 #### Example:
 ```toml
@@ -100,7 +100,7 @@ A table containing `regex` &rarr; `uri` mappings. `uri` can be local or a fully-
 Adds shields.io-style badges under your main page's banner image.
 
 #### Schema:
-A table containing `description` &rarr; `[ image, uri ]` mappings. `image` can be local or a fully-qualified external link.
+A table containing `description` &rArr; `[ image, uri ]` mappings. `image` can be local or a fully-qualified external link.
 
 #### Example:
 ```toml
@@ -426,7 +426,7 @@ Poxy will merge these paths with those specified as `IMAGE_PATH` in neighbouring
 Folds documentation from internal implementation headers up into the public header they support.
 
 #### Schema:
-A table containing `header` &rarr; `impl header` mappings.
+A table containing `header` &rArr; `impl header` mappings.
 
 #### Example:
 Given a project with the following structure:
@@ -533,7 +533,7 @@ if this property is not explicitly specified in `poxy.toml`.
 Specifies additional macros to pass to Doxygen's preprocessor. Also makes these definitions known to the syntax highlighter.
 
 #### Schema:
-A table containing `macro` &rarr; `expansion` mappings.
+A table containing `macro` &rArr; `expansion` mappings.
 
 #### Example:
 ```toml
@@ -569,7 +569,7 @@ Poxy will also use any `PREDEFINED` values it finds in neighbouring `Doxyfile` o
 Specifies addititional `<meta>` tags to add to the generated HTML `<head>`.
 
 #### Schema:
-A table of `name` &rarr; `content` mappings, where `content` may be a `string` or an `integer`.
+A table of `name` &rArr; `content` mappings, where `content` may be a `string` or an `integer`.
 
 #### Example:
 ```toml
@@ -790,7 +790,7 @@ combination of both options.
 Specifies additional tagfiles for Doxygen to use during documentation generation.
 
 #### Schema:
-A table of `tagfile` &rarr; `base_uri` mappings. `tagfile` can be local or a fully-qualified external link
+A table of `tagfile` &rArr; `base_uri` mappings. `tagfile` can be local or a fully-qualified external link
 to a web resource (in which case it is downloaded and cached locally).
 
 #### Example:
