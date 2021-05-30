@@ -494,6 +494,27 @@ internal_docs = false
 
 <br><br> <!-- ====================================================================================================== -->
 
+## `jquery`
+Specifies whether [jQuery](https://jquery.com/) should be included as part of the generated HTML.
+
+#### Schema:
+A `boolean`
+
+#### Default:
+`false`
+
+#### Example:
+```toml
+jquery = true
+```
+
+#### ℹ&#xFE0F; Notes:
+Poxy itself does not (currently) make use of jQuery; this is provided as a convenience if you wish to make use of it
+in additional script files added via [`scripts`]. Setting this to `true` if you do not intend to add any of your own
+custom javascript serves no purpose.
+
+<br><br> <!-- ====================================================================================================== -->
+
 ## `license`
 Specifies the license used by the project. Effects:
 - Adds a license link to the HTML page footer
@@ -667,6 +688,28 @@ robots = true
 
 <br><br> <!-- ====================================================================================================== -->
 
+## `scripts`
+A list of javascript files to include as `<script>` tags in the `<head>` of each generated HTML page.
+
+#### Schema:
+A single `string` or an array of `strings`.  
+
+#### Example:
+```toml
+scripts = [
+    'some_local_script.js',
+    'https://code.jquery.com/jquery-3.6.0.min.js'
+]
+```
+
+#### ℹ&#xFE0F; Notes:
+Any local files will be copied to the output directory as if by adding them to [`extra_files`].
+
+#### Related Doxygen options:
+[HTML_EXTRA_FILES]
+
+<br><br> <!-- ====================================================================================================== -->
+
 ## `show_includes`
 Specifies whether `#include` directives should be shown in HTML pages.
 
@@ -784,6 +827,28 @@ combination of both options.
 
 #### Related Doxygen options:
 [STRIP_FROM_INC_PATH]
+
+<br><br> <!-- ====================================================================================================== -->
+
+## `stylesheets`
+A list of CSS files to include as `<link>` tags in the `<head>` of each generated HTML page.
+
+#### Schema:
+A single `string` or an array of `strings`.  
+
+#### Example:
+```toml
+stylesheets = [
+    'my_fancy_styles.css',
+    'https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,400i,600,600i%7CSource+Code+Pro:400,400i,600'
+]
+```
+
+#### ℹ&#xFE0F; Notes:
+Any local files will be copied to the output directory as if by adding them to [`extra_files`].
+
+#### Related Doxygen options:
+[HTML_EXTRA_STYLESHEET]
 
 <br><br> <!-- ====================================================================================================== -->
 
@@ -941,12 +1006,14 @@ if this property is not explicitly specified in `poxy.toml`.
 [`internal_docs`]: #internal_docs
 [`license`]: #license
 [`logo`]: #logo
+[`jquery`]: #jquery
 [`macros`]: #macros
 [`meta_tags`]: #meta_tags
 [`name`]: #name
 [`navbar`]: #navbar
 [`private_repo`]: #private_repo
 [`robots`]: #robots
+[`scripts`]: #scripts
 [`show_includes`]: #show_includes
 [`sources.extract_all`]: #sourcesextract_all
 [`sources.paths`]: #sourcespaths
@@ -955,6 +1022,7 @@ if this property is not explicitly specified in `poxy.toml`.
 [`sources.strip_includes`]: #sourcesstrip_includes
 [`sources.strip_paths`]: #sourcesstrip_paths
 [`sources`]: #sources
+[`stylesheets`]: #stylesheets
 [`tagfiles`]: #tagfiles
 [`theme`]: #theme
 [`warnings`]: #warnings
@@ -990,6 +1058,7 @@ if this property is not explicitly specified in `poxy.toml`.
 [implementation_headers]: #implementation_headers
 [inline_namespaces]: #inline_namespaces
 [internal_docs]: #internal_docs
+[jquery]: #jquery
 [license]: #license
 [logo]: #logo
 [macros]: #macros
@@ -998,6 +1067,7 @@ if this property is not explicitly specified in `poxy.toml`.
 [navbar]: #navbar
 [private_repo]: #private_repo
 [robots]: #robots
+[scripts]: #scripts
 [show_includes]: #show_includes
 [sources.extract_all]: #sourcesextract_all
 [sources.paths]: #sourcespaths
@@ -1006,6 +1076,7 @@ if this property is not explicitly specified in `poxy.toml`.
 [sources.strip_includes]: #sourcesstrip_includes
 [sources.strip_paths]: #sourcesstrip_paths
 [sources]: #sources
+[stylesheets]: #stylesheets
 [tagfiles]: #tagfiles
 [theme]: #theme
 [warnings]: #warnings
@@ -1023,6 +1094,7 @@ if this property is not explicitly specified in `poxy.toml`.
 [FILE_PATTERNS]: https://www.doxygen.nl/manual/config.html#cfg_file_patterns
 [GENERATE_TAGFILE]: https://www.doxygen.nl/manual/config.html#cfg_generate_tagfile
 [HTML_EXTRA_FILES]: https://www.doxygen.nl/manual/config.html#cfg_html_extra_files
+[HTML_EXTRA_STYLESHEET]: https://www.doxygen.nl/manual/config.html#cfg_html_extra_stylesheet
 [IMAGE_PATH]: https://www.doxygen.nl/manual/config.html#cfg_image_path
 [IMAGE_PATH]: https://www.doxygen.nl/manual/config.html#cfg_image_path
 [INPUT]: https://www.doxygen.nl/manual/config.html#cfg_input
