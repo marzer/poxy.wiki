@@ -11,7 +11,7 @@ This page is a summary of all the fixes and improvements Poxy provides over the 
 - sorts user-defined class member `@name` groups alphabetically 
 - sorts `<memberdef>` tags alphabetically
    - _note: this does not include non-static class/struct/union member variables; **these stay in declaration order!**_
-- sorts <inner(class|namespace|group)>` tags alphabetically
+- sorts `<inner(class|namespace|group)>` tags alphabetically
 - adds missing `inline="yes"` attributes to namespaces when specified using the `inline_namespaces` config option
 
 ## m.css HTML
