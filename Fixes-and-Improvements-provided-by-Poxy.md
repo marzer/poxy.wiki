@@ -1,7 +1,7 @@
 This page is a summary of all the fixes and improvements Poxy provides over the stock combo of Doxygen + m.css.
 
 ## Doxygen XML
-- removes `dir_XXXX.xml` entries that do not contain any inner file/directory descriptions
+- removes `dir_XXXX.xml` entries for directories that do not contain any input files
 - removes empty `file_XXXX.xml` entries that only exist to describe a documentation-only file (e.g. `.dox` files)
     - _note: this does **not** remove the contents of these files from the documentation; only their useless listings in the "Files" page_
 - removes local file paths from generated tagfiles (they don't serve any purpose other than being a privacy breach)
