@@ -13,6 +13,7 @@ This page is a summary of all the fixes and improvements Poxy provides over the 
    - _note: this does not include non-static class/struct/union member variables; **these stay in declaration order!**_
 - sorts `<inner(class|namespace|group)>` tags alphabetically
 - adds missing `inline="yes"` attributes to namespaces when specified using the `inline_namespaces` config option
+- fixes Doxygen erroneously including non-type keywords like `friend` as part of a function's return type
 
 ## m.css HTML
 _to-do. it does a lot!_
