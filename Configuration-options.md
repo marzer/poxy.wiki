@@ -2,6 +2,7 @@
 - [author]
 - [autolinks]
 - [badges]
+- [changelog]
 - [code_blocks]
     + [code_blocks.enums]
     + [code_blocks.macros]
@@ -112,6 +113,34 @@ A table containing `description` &rArr; `[ image, uri ]` mappings. `image` can b
 'C++20'       = [ 'badge-C++20.svg', 'https://en.cppreference.com/w/cpp/compiler_support' ]
 'TOML v1.0.0' = [ 'badge-TOML.svg', 'https://toml.io/en/v1.0.0' ]
 ```
+
+<br><br> <!-- ====================================================================================================== -->
+
+## `changelog`
+Adds a changelog page and a link to it in the site footer.
+
+#### Schema:
+A `boolean` or explicit `string` path to the changelog markdown file.
+
+#### Default:
+`false`
+
+#### Example:
+```toml
+changelog = false # no changelog will be generated
+changelog = true # find the changelog file in the poxy.toml directory or a parent
+changelog = 'path/to/the/changelog.md'
+```
+
+#### ℹ&#xFE0F; Notes:
+When setting this value to true, the library will search for the following filenames, in order:
+  - `CHANGELOG.md`
+  - `CHANGELOG.txt`
+  - `CHANGELOG`
+  - `HISTORY.md`
+  - `HISTORY.txt`
+  - `HISTORY`
+Searching starts in the same directory as `poxy.toml`, and continues up through parent directories until a match is found.
 
 <br><br> <!-- ====================================================================================================== -->
 
