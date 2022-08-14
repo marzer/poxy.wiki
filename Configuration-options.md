@@ -133,7 +133,7 @@ changelog = 'path/to/the/changelog.md'
 ```
 
 #### ℹ&#xFE0F; Notes:
-When setting this value to true, the library will search for the following filenames, in order:
+When setting this value to `true`, the library will search for the following filenames, in order:
   - `CHANGELOG.md`
   - `CHANGELOG.txt`
   - `CHANGELOG`
