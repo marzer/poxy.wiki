@@ -140,7 +140,10 @@ When setting this value to true, the library will search for the following filen
   - `HISTORY.md`
   - `HISTORY.txt`
   - `HISTORY`
+
 Searching starts in the same directory as `poxy.toml`, and continues up through parent directories until a match is found.
+
+Note that the file is assumed to be plain-text and will be parsed as markdown. No other formats are supported.
 
 <br><br> <!-- ====================================================================================================== -->
 
