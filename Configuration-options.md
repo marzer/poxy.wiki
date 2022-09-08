@@ -1050,6 +1050,7 @@ if this property is not explicitly specified in `poxy.toml`.
 [`author`]: #author
 [`autolinks`]: #autolinks
 [`badges`]: #badges
+[`changelog`]: #changelog
 [`code_blocks.enums`]: #code_blocksenums
 [`code_blocks.macros`]: #code_blocksmacros
 [`code_blocks.namespaces`]: #code_blocksnamespaces
@@ -1068,6 +1069,7 @@ if this property is not explicitly specified in `poxy.toml`.
 [`favicon`]: #favicon
 [`generate_tagfile`]: #generate_tagfile
 [`github`]: #github
+[`html_header`]: #html_header
 [`images.paths`]: #imagespaths
 [`images.recursive_paths`]: #imagesrecursive_paths
 [`images`]: #images
