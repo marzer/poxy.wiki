@@ -448,11 +448,11 @@ html_header = '''
 #### ℹ&#xFE0F; Notes:
 This option is exposed for more advanced scenarios since most things you'd typically put in a page's `<head>`
 already have their own configuration options:
-- Setting page title: `[name]`
-- Adding CSS stylesheets: `[stylesheets]`
-- Adding JS scripts: `[scripts]`
-- Adding page metadata (`<meta>`tags): `[meta_tags]`
-- Controlling robots/scrapers: `[robots]`
+- Setting page title: [`name`]
+- Adding CSS stylesheets: [`stylesheets`]
+- Adding JS scripts: [`scripts`]
+- Adding page metadata (`<meta>`tags): [`meta_tags`]
+- Controlling robots/scrapers: [`robots`]
 
 #### Related m.css options:
 [HTML_HEADER]
