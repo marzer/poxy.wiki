@@ -20,6 +20,7 @@
 - [favicon]
 - [generate_tagfile]
 - [github]
+- [html_header]
 - [images]
     + [images.paths]
     + [images.recursive_paths]
@@ -417,6 +418,8 @@ Specifies the github repository the project relates to. Effects:
 - Adds a "GitHub" link to the navbar
 - Adds "GitHub" and "Report an issue" links to the page footer
 - Adds a "Releases" badge under the main page's banner (if [`private_repo`] is `false`)
+- Generates Github issue links (`#999`) in the changelog page when [`changelog`] is used
+- Generates Github username links (`@person`) in the changelog page  when [`changelog`] is used
 
 #### Schema:
 A GitHub `user/repository` string.
@@ -425,6 +428,34 @@ A GitHub `user/repository` string.
 ```toml
 github = 'marzer/tomlplusplus'
 ```
+
+<br><br> <!-- ====================================================================================================== -->
+
+## `html_header`
+Adds an additional snippet of HTML to each page's `<head>` section.
+
+#### Schema:
+A single `string`.
+
+#### Example:
+```toml
+html_header = '''
+    <script> console.log("this is going to be ugly!"); </script>
+    <style> div { background-color: red; } </style>
+''''
+```
+
+#### ℹ&#xFE0F; Notes:
+This option is exposed for more advanced scenarios since most things you'd typically put in a page's `<head>`
+already have their own configuration options:
+- Setting page title: `[name]`
+- Adding CSS stylesheets: `[stylesheets]`
+- Adding JS scripts: `[scripts]`
+- Adding page metadata (`<meta>`tags): `[meta_tags]`
+- Controlling robots/scrapers: `[robots]`
+
+#### Related m.css options:
+[HTML_HEADER]
 
 <br><br> <!-- ====================================================================================================== -->
 
@@ -909,7 +940,7 @@ You don't need to apply the C++ standard library tagfile from cppreference.com; 
 <br><br> <!-- ====================================================================================================== -->
 
 ## `theme`
-Specifies the CSS theme to use in the generated HTML pages.
+Specifies the default visual theme to use in the generated HTML pages.
 
 #### Schema:
 A `string`. May be one of the following values:
@@ -923,6 +954,10 @@ A `string`. May be one of the following values:
 ```toml
 theme = 'light'
 ```
+
+#### ℹ&#xFE0F; Notes:
+As of v0.7.0 this option only controls the _default_ theme to use, with there being a navbar button for users to switch
+between light and dark as they please.
 
 #### Related m.css options:
 [M_THEME_COLOR]
@@ -1088,6 +1123,7 @@ if this property is not explicitly specified in `poxy.toml`.
 [favicon]: #favicon
 [generate_tagfile]: #generate_tagfile
 [github]: #github
+[html_header]: #html_header
 [images.paths]: #imagespaths
 [images.recursive_paths]: #imagesrecursive_paths
 [images]: #images
