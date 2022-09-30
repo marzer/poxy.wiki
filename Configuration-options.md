@@ -1250,6 +1250,7 @@ undocumented = false
 [`favicon`]: #favicon
 [`generate_tagfile`]: #generate_tagfile
 [`github`]: #github
+[`gitlab`]: #gitlab
 [`html_header`]: #html_header
 [`images.paths`]: #imagespaths
 [`images.recursive_paths`]: #imagesrecursive_paths
@@ -1305,6 +1306,7 @@ undocumented = false
 [favicon]: #favicon
 [generate_tagfile]: #generate_tagfile
 [github]: #github
+[gitlab]: #gitlab
 [html_header]: #html_header
 [images.paths]: #imagespaths
 [images.recursive_paths]: #imagesrecursive_paths
