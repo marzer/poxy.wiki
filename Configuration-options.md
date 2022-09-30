@@ -20,6 +20,7 @@
 - [favicon]
 - [generate_tagfile]
 - [github]
+- [gitlab]
 - [html_header]
 - [images]
   - [images.paths]
@@ -483,23 +484,29 @@ generate_tagfile = true
 
 ## `github`
 
-Specifies the github repository the project relates to. Effects:
+## `gitlab`
 
-- Adds a "GitHub" link to the navbar
-- Adds "GitHub" and "Report an issue" links to the page footer
+Specifies the GitHub or GitLab repository the project relates to. Effects:
+
+- Adds a repository link to the navbar
+- Adds repository and "Report an issue" links to the page footer
 - Adds a "Releases" badge under the main page's banner (if [`private_repo`] is `false`)
-- Generates Github issue links (`#999`) in the changelog page when [`changelog`] is used
-- Generates Github username links (`@person`) in the changelog page when [`changelog`] is used
+- Linkifies issues (`#999`), users (`@person`) and pull requests (`!person`) in the changelog page when [`changelog`] is used
 
 #### Schema:
 
-A GitHub `user/repository` string.
+A `user/repository` string.
 
 #### Example:
 
 ```toml
 github = 'marzer/tomlplusplus'
 ```
+
+#### ℹ&#xFE0F; Notes:
+
+Specify one or the other; do not specify both. If your project has a repository on both, specify only the one that is the main
+developer tree (i.e. not merely a mirror).
 
 <br><br> <!-- ====================================================================================================== -->
 
