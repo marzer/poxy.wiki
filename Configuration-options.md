@@ -817,19 +817,21 @@ Specifies what appears on the navbar of each HTML page.
 A single `string` or list of `strings`:
 | Value | Links to |
 |-|-|
-| `annotated` | Same as `classes` |
+| `annotated` | Alias of `classes` |
 | `classes` | Project class and struct index page |
 | `files` | Project file hierarchy index page (per Doxygen's `@file` command ) |
-| `github` | Project github repository (per config option [`github`]). |
+| `github` | Alias of `repo` if config option [`github`] was used. |
+| `gitlab` | Alias of `repo` if config option [`gitlab] was used. |
 | `groups` | Index of function and type groups created using `@addgroup`, `@ingroup`, etc. |
-| `modules` | Same as `groups` |
+| `modules` | Alias of `groups` |
 | `namespaces` | Project namespace index page |
 | `pages` | Index of articles created using `@mainpage`, `@page`, etc. |
+| `repo` | Project repository link (per [`github`], [`gitlab`] etc). |
 | `<a href=""></a>` | Custom anchor tags can be added directly. |
 
 #### Default:
 
-`files`, `groups`, `namespaces`, `classes` and `github` (if a repository is specified).
+`files`, `groups`, `namespaces`, `classes` and `repo` (if a repository is specified).
 
 #### Example
 
@@ -839,7 +841,7 @@ navbar = [ 'namespaces', 'classes' ]
 
 #### ℹ&#xFE0F; Notes:
 
-The `github` link is always added if a repository is specified, though you can explicitly specify it yourself
+The `repo` link is always added if a repository is specified, though you can explicitly specify it yourself
 if you wish to change its position on the navbar.
 
 #### Related m.css options:
