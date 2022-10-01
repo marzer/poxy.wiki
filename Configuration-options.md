@@ -821,7 +821,7 @@ A single `string` or list of `strings`:
 | `classes` | Project class and struct index page |
 | `files` | Project file hierarchy index page (per Doxygen's `@file` command ) |
 | `github` | Alias of `repo` if config option [`github`] was used. |
-| `gitlab` | Alias of `repo` if config option [`gitlab] was used. |
+| `gitlab` | Alias of `repo` if config option [`gitlab`] was used. |
 | `groups` | Index of function and type groups created using `@addgroup`, `@ingroup`, etc. |
 | `modules` | Alias of `groups` |
 | `namespaces` | Project namespace index page |
