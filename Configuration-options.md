@@ -818,15 +818,16 @@ A single `string` or list of `strings`:
 | Value | Links to |
 |-|-|
 | `annotated` | Alias of `classes` |
-| `classes` | Project class and struct index page |
-| `files` | Project file hierarchy index page (per Doxygen's `@file` command ) |
+| `classes` | `class`/`struct`/`union` index page |
+| `concept` | `concept` index page (C++20 Concepts) |
+| `files` | File hierarchy index page (per Doxygen's `@file` command ) |
 | `github` | Alias of `repo` if config option [`github`] was used. |
 | `gitlab` | Alias of `repo` if config option [`gitlab`] was used. |
 | `groups` | Index of function and type groups created using `@addgroup`, `@ingroup`, etc. |
 | `modules` | Alias of `groups` |
-| `namespaces` | Project namespace index page |
+| `namespaces` | `namespace` index page |
 | `pages` | Index of articles created using `@mainpage`, `@page`, etc. |
-| `repo` | Project repository link (per [`github`], [`gitlab`] etc). |
+| `repo` | Repository link (per [`github`], [`gitlab`] etc). |
 | `<a href=""></a>` | Custom anchor tags can be added directly. |
 
 #### Default:
