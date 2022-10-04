@@ -818,7 +818,7 @@ A single `string` or list of `strings`:
 | Value | Links to |
 |-|-|
 | `classes` | `class`/`struct`/`union` index page |
-| `concept` | `concept` index page (C++20 Concepts) |
+| `concepts` | `concept` index page (C++20 Concepts) |
 | `files` | File hierarchy index page (per Doxygen's `@file` command ) |
 | `github` | Alias of `repo` if config option [`github`] was used. |
 | `gitlab` | Alias of `repo` if config option [`gitlab`] was used. |
