@@ -817,21 +817,23 @@ Specifies what appears on the navbar of each HTML page.
 A single `string` or list of `strings`:
 | Value | Links to |
 |-|-|
+| `all` | Expands to _all_ the other values.
 | `classes` | `class`/`struct`/`union` index page |
 | `concepts` | `concept` index page (C++20 Concepts) |
-| `files` | File hierarchy index page (per Doxygen's `@file` command ) |
-| `github` | Alias of `repo` if config option [`github`] was used. |
-| `gitlab` | Alias of `repo` if config option [`gitlab`] was used. |
-| `groups` | Alias of `modules` |
-| `modules` | Index page for Doxygen group modules (`@addgroup`, `@ingroup`, etc.) |
+| `default` | Expands to the default set of values.
+| `files` | File hierarchy index page (per Doxygen's `@file` command) |
+| `github` | Alias of `repo` if config option [`github`] was specified. |
+| `gitlab` | Alias of `repo` if config option [`gitlab`] was specified. |
+| `groups` | Group index page (per Doxygen's `@addgroup`, `@ingroup`, etc.) |
+| `modules` | Alias of `groups` |
 | `namespaces` | `namespace` index page |
 | `pages` | Index of articles created using `@mainpage`, `@page`, etc. |
-| `repo` | Repository link (per [`github`], [`gitlab`] etc). |
+| `repo` | Repository link (per [`github`], [`gitlab`], etc). |
 | `<a href=""></a>` | Custom anchor tags can be added directly. |
 
 #### Default:
 
-`files`, `groups`, `namespaces`, `classes` and `repo` (if a repository is specified).
+`files`, `groups`, `namespaces`, `classes`, `concepts` (since `v0.9.1`), `repo`, `theme`
 
 #### Example
 
@@ -841,8 +843,11 @@ navbar = [ 'namespaces', 'classes' ]
 
 #### ℹ&#xFE0F; Notes:
 
-The `repo` link is always added if a repository is specified, though you can explicitly specify it yourself
-if you wish to change its position on the navbar.
+- `repo` is always added if a repository is specified
+- `theme` is always added if a value other than `custom` is specified for [`theme`].
+- `repo` and `theme` may be explicitly specified if you wish to change their positions (otherwise they always appear at the end)
+- **Since v0.9.1**: duplicate links are removed.
+- **Since v0.9.1**: links to empty index pages are removed (e.g. specifying `concepts` for a project that does not contain any C++20 concepts is a no-op)
 
 #### Related m.css options:
 
