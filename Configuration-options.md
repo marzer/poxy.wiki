@@ -817,14 +817,13 @@ Specifies what appears on the navbar of each HTML page.
 A single `string` or list of `strings`:
 | Value | Links to |
 |-|-|
-| `annotated` | Alias of `classes` |
 | `classes` | `class`/`struct`/`union` index page |
 | `concept` | `concept` index page (C++20 Concepts) |
 | `files` | File hierarchy index page (per Doxygen's `@file` command ) |
 | `github` | Alias of `repo` if config option [`github`] was used. |
 | `gitlab` | Alias of `repo` if config option [`gitlab`] was used. |
-| `groups` | Index of function and type groups created using `@addgroup`, `@ingroup`, etc. |
-| `modules` | Alias of `groups` |
+| `groups` | Alias of `modules` |
+| `modules` | Index page for Doxygen group modules (`@addgroup`, `@ingroup`, etc.) |
 | `namespaces` | `namespace` index page |
 | `pages` | Index of articles created using `@mainpage`, `@page`, etc. |
 | `repo` | Repository link (per [`github`], [`gitlab`] etc). |
