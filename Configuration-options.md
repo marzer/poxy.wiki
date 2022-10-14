@@ -7,8 +7,6 @@
   - [code_blocks.enums]
   - [code_blocks.macros]
   - [code_blocks.namespaces]
-  - [code_blocks.numeric_literals]
-  - [code_blocks.string_literals]
   - [code_blocks.types]
 - [cpp]
 - [description]
@@ -256,54 +254,6 @@ namespaces = [ 'magic(::more_magic)?' ]
 #### ℹ&#xFE0F; Notes:
 
 You do not need to add namespaces from your own code or from the C++ standard library; Poxy does this for you.
-
-<br><br> <!-- ====================================================================================================== -->
-
-## `code_blocks.numeric_literals`
-
-Injects additional numeric literal operators into the syntax highlighter.
-
-#### Schema:
-
-A single `regex` or an array of `regexes`.
-
-#### Example:
-
-```cpp
-constexpr uint64_t operator"" _u64 (unsigned long long n) noexcept
-{
-    return static_cast<uint64_t>(n);
-}
-```
-
-```toml
-[code_blocks]
-numeric_literals = [ '_u64' ]
-```
-
-<br><br> <!-- ====================================================================================================== -->
-
-## `code_blocks.string_literals`
-
-Injects additional string literal operators into the syntax highlighter.
-
-#### Schema:
-
-A single `regex` or an array of `regexes`.
-
-#### Example:
-
-```cpp
-void operator"" _print(const char* str)
-{
-    std::cout << str << '\n';
-}
-```
-
-```toml
-[code_blocks]
-string_literals = [ '_print' ]
-```
 
 <br><br> <!-- ====================================================================================================== -->
 
@@ -1242,8 +1192,6 @@ undocumented = false
 [`code_blocks.enums`]: #code_blocksenums
 [`code_blocks.macros`]: #code_blocksmacros
 [`code_blocks.namespaces`]: #code_blocksnamespaces
-[`code_blocks.numeric_literals`]: #code_blocksnumeric_literals
-[`code_blocks.string_literals`]: #code_blocksstring_literals
 [`code_blocks.types`]: #code_blockstypes
 [`code_blocks`]: #code_blocks
 [`cpp`]: #cpp
@@ -1298,8 +1246,6 @@ undocumented = false
 [code_blocks.enums]: #code_blocksenums
 [code_blocks.macros]: #code_blocksmacros
 [code_blocks.namespaces]: #code_blocksnamespaces
-[code_blocks.numeric_literals]: #code_blocksnumeric_literals
-[code_blocks.string_literals]: #code_blocksstring_literals
 [code_blocks.types]: #code_blockstypes
 [code_blocks]: #code_blocks
 [cpp]: #cpp
