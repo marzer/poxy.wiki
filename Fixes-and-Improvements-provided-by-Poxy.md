@@ -14,6 +14,8 @@ This page is a summary of all the fixes and improvements Poxy provides over the 
 - sorts `<inner(class|namespace|group)>` tags alphabetically
 - adds missing `inline="yes"` attributes to namespaces when specified using the `inline_namespaces` config option
 - fixes Doxygen erroneously including non-type keywords like `friend` as part of a function's return type
+- fixes most situations where Doxygen has buthered trailing return types
+- reformats the XML to be formatted consistently from one version to the next
 
 ## m.css HTML
 _to-do. it does a lot!_
