@@ -5,6 +5,7 @@
 - [changelog]
 - [code_blocks]
   - [code_blocks.enums]
+  - [code_blocks.functions]
   - [code_blocks.macros]
   - [code_blocks.namespaces]
   - [code_blocks.types]
@@ -203,6 +204,45 @@ enums = [ 'magic::values::[a-zA-Z]+' ]
 #### ℹ&#xFE0F; Notes:
 
 You do not need to add enum values from your own code or from the C++ standard library; Poxy does this for you.
+
+<br><br> <!-- ====================================================================================================== -->
+
+## `code_blocks.functions`
+
+Injects additional functions into the syntax highligher.
+
+#### Schema:
+
+A single `regex` or an array of `regexes`.
+
+#### Example:
+
+```cpp
+namespace magic
+{
+    void some_function()
+	{
+		/* ... */
+	}
+	
+    void some_other_function()
+	{
+		/* ... */
+	}
+}
+```
+
+```toml
+[code_blocks]
+functions = [ 'magic::some.*function' ]
+```
+
+#### ℹ&#xFE0F; Notes:
+
+- ⚠&#xFE0F; Don't pre-emptively populate this without first seeing the result! The syntax highlighter will get it right in most cases.
+The ones it is likely to miss are mostly template code.
+
+- You do not need to add functions from your own code or from the C++ standard library; Poxy does this for you.
 
 <br><br> <!-- ====================================================================================================== -->
 
@@ -1190,6 +1230,7 @@ undocumented = false
 [`badges`]: #badges
 [`changelog`]: #changelog
 [`code_blocks.enums`]: #code_blocksenums
+[`code_blocks.functions`]: #code_blockfunctions
 [`code_blocks.macros`]: #code_blocksmacros
 [`code_blocks.namespaces`]: #code_blocksnamespaces
 [`code_blocks.types`]: #code_blockstypes
@@ -1244,6 +1285,7 @@ undocumented = false
 [badges]: #badges
 [changelog]: #changelog
 [code_blocks.enums]: #code_blocksenums
+[code_blocks.functions]: #code_blocksfunctions
 [code_blocks.macros]: #code_blocksmacros
 [code_blocks.namespaces]: #code_blocksnamespaces
 [code_blocks.types]: #code_blockstypes
