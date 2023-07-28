@@ -45,9 +45,11 @@
   - [sources.patterns]
   - [sources.strip_paths]
   - [sources.strip_includes]
+- [sponsor]
 - [stylesheets]
 - [tagfiles]
 - [theme]
+- [twitter]
 - [warnings]
   - [warnings.enabled]
   - [warnings.treat_as_errors]
@@ -819,6 +821,8 @@ A single `string` or list of `strings`:
 | `namespaces` | `namespace` index page |
 | `pages` | Index of articles created using `@mainpage`, `@page`, etc. |
 | `repo` | Repository link (per [`github`], [`gitlab`], etc). |
+| `sponsor` | Repository link (per [`sponsor`]). |
+| `twitter` | Repository link (per [`twitter`]). |
 | `<a href=""></a>` | Custom anchor tags can be added directly. |
 
 #### Default:
@@ -838,6 +842,8 @@ navbar = [ 'namespaces', 'classes' ]
 - `repo` and `theme` may be explicitly specified if you wish to change their positions (otherwise they always appear at the end)
 - **Since v0.9.1**: duplicate links are removed.
 - **Since v0.9.1**: links to empty index pages are removed (e.g. specifying `concepts` for a project that does not contain any C++20 concepts is a no-op)
+- **Since v0.13.0**: `twitter` is always added if a value is specified for [`twitter`].
+- **Since v0.13.0**: `sponsor` is always added if a value is specified for [`sponsor`].
 
 #### Related m.css options:
 
@@ -1052,6 +1058,22 @@ combination of both options.
 
 <br><br> <!-- ====================================================================================================== -->
 
+## `sponsor`
+
+URI to a page detailing information about how users may sponsor your project. Puts links on the navbar and in the footer.
+
+#### Schema:
+
+A `URI`.
+
+#### Example:
+
+```toml
+sponsor = `https://this.is.how/users/can/sponsor/me`.
+```
+
+<br><br> <!-- ====================================================================================================== -->
+
 ## `stylesheets`
 
 A list of CSS files to include as `<link>` tags in the `<head>` of each generated HTML page.
@@ -1134,6 +1156,22 @@ between light and dark as they please.
 #### Related m.css options:
 
 [M_THEME_COLOR]
+
+<br><br> <!-- ====================================================================================================== -->
+
+## `twitter`
+
+The handle to a twitter account to show as a link on the navbar.
+
+#### Schema:
+
+A `string`.
+
+#### Example:
+
+```toml
+twitter = `marzer8789`.
+```
 
 <br><br> <!-- ====================================================================================================== -->
 
@@ -1272,9 +1310,11 @@ undocumented = false
 [`sources.strip_includes`]: #sourcesstrip_includes
 [`sources.strip_paths`]: #sourcesstrip_paths
 [`sources`]: #sources
+[`sponsor`]: #sponsor
 [`stylesheets`]: #stylesheets
 [`tagfiles`]: #tagfiles
 [`theme`]: #theme
+[`twitter`]: #twitter
 [`warnings`]: #warnings
 [`warnings.enabled`]: #warningsenabled
 [`warnings.treat_as_errors`]: #warningstreat_as_errors
@@ -1327,9 +1367,11 @@ undocumented = false
 [sources.strip_includes]: #sourcesstrip_includes
 [sources.strip_paths]: #sourcesstrip_paths
 [sources]: #sources
+[sponsor]: #sponsor
 [stylesheets]: #stylesheets
 [tagfiles]: #tagfiles
 [theme]: #theme
+[twitter]: #twitter
 [warnings]: #warnings
 [warnings.enabled]: #warningsenabled
 [warnings.treat_as_errors]: #warningstreat_as_errors
