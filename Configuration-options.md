@@ -1069,7 +1069,7 @@ A `URI`.
 #### Example:
 
 ```toml
-sponsor = `https://this.is.how/users/can/sponsor/me`
+sponsor = 'https://this.is.how/users/can/sponsor/me'
 ```
 
 <br><br> <!-- ====================================================================================================== -->
@@ -1170,7 +1170,7 @@ A `string`.
 #### Example:
 
 ```toml
-twitter = `marzer8789`
+twitter = 'marzer8789'
 ```
 
 <br><br> <!-- ====================================================================================================== -->
