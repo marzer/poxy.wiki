@@ -1,59 +1,59 @@
-- [aliases]
-- [author]
-- [autolinks]
-- [badges]
-- [changelog]
-- [code_blocks]
-  - [code_blocks.enums]
-  - [code_blocks.functions]
-  - [code_blocks.macros]
-  - [code_blocks.namespaces]
-  - [code_blocks.types]
-- [cpp]
-- [description]
-- [examples]
-  - [examples.paths]
-  - [examples.recursive_paths]
-  - [examples.patterns]
-- [extra_files]
-- [favicon]
-- [generate_tagfile]
-- [github]
-- [gitlab]
-- [html_header]
-- [images]
-  - [images.paths]
-  - [images.recursive_paths]
-- [implementation_headers]
-- [inline_namespaces]
-- [internal_docs]
-- [jquery]
-- [license]
-- [logo]
-- [macros]
-- [meta_tags]
-- [name]
-- [navbar]
-- [private_repo]
-- [robots]
-- [scripts]
-- [show_includes]
-- [sources]
-  - [sources.extract_all]
-  - [sources.paths]
-  - [sources.recursive_paths]
-  - [sources.patterns]
-  - [sources.strip_paths]
-  - [sources.strip_includes]
-- [sponsor]
-- [stylesheets]
-- [tagfiles]
-- [theme]
-- [twitter]
-- [warnings]
-  - [warnings.enabled]
-  - [warnings.treat_as_errors]
-  - [warnings.undocumented]
+-   [aliases]
+-   [author]
+-   [autolinks]
+-   [badges]
+-   [changelog]
+-   [code_blocks]
+    -   [code_blocks.enums]
+    -   [code_blocks.functions]
+    -   [code_blocks.macros]
+    -   [code_blocks.namespaces]
+    -   [code_blocks.types]
+-   [cpp]
+-   [description]
+-   [examples]
+    -   [examples.paths]
+    -   [examples.recursive_paths]
+    -   [examples.patterns]
+-   [extra_files]
+-   [favicon]
+-   [generate_tagfile]
+-   [github]
+-   [gitlab]
+-   [html_header]
+-   [images]
+    -   [images.paths]
+    -   [images.recursive_paths]
+-   [implementation_headers]
+-   [inline_namespaces]
+-   [internal_docs]
+-   [jquery]
+-   [license]
+-   [logo]
+-   [macros]
+-   [meta_tags]
+-   [name]
+-   [navbar]
+-   [private_repo]
+-   [robots]
+-   [scripts]
+-   [show_includes]
+-   [sources]
+    -   [sources.extract_all]
+    -   [sources.paths]
+    -   [sources.recursive_paths]
+    -   [sources.patterns]
+    -   [sources.strip_paths]
+    -   [sources.strip_includes]
+-   [sponsor]
+-   [stylesheets]
+-   [tagfiles]
+-   [theme]
+-   [twitter]
+-   [warnings]
+    -   [warnings.enabled]
+    -   [warnings.treat_as_errors]
+    -   [warnings.undocumented]
 
 <br> <!-- ========================================================================================================== -->
 
@@ -156,12 +156,12 @@ changelog = 'path/to/the/changelog.md'
 
 When setting this value to `true`, the library will search for the following filenames, in order:
 
-- `CHANGELOG.md`
-- `CHANGELOG.txt`
-- `CHANGELOG`
-- `HISTORY.md`
-- `HISTORY.txt`
-- `HISTORY`
+-   `CHANGELOG.md`
+-   `CHANGELOG.txt`
+-   `CHANGELOG`
+-   `HISTORY.md`
+-   `HISTORY.txt`
+-   `HISTORY`
 
 Searching starts in the same directory as `poxy.toml`, and continues up through parent directories until a match is found.
 
@@ -226,7 +226,7 @@ namespace magic
 	{
 		/* ... */
 	}
-	
+
     void some_other_function()
 	{
 		/* ... */
@@ -241,10 +241,10 @@ functions = [ 'magic::some.*function' ]
 
 #### ℹ&#xFE0F; Notes:
 
-- ⚠&#xFE0F; Don't pre-emptively populate this without first seeing the result! The syntax highlighter will get it right in most cases.
-The ones it is likely to miss are mostly template code.
+-   ⚠&#xFE0F; Don't pre-emptively populate this without first seeing the result! The syntax highlighter will get it right in most cases.
+    The ones it is likely to miss are mostly template code.
 
-- You do not need to add functions from your own code or from the C++ standard library; Poxy does this for you.
+-   You do not need to add functions from your own code or from the C++ standard library; Poxy does this for you.
 
 <br><br> <!-- ====================================================================================================== -->
 
@@ -324,8 +324,8 @@ You do not need to add typenames from your own code or from the C++ standard lib
 
 Specifies the minimum C++ version your project targets. Effects:
 
-- Adds a badge under your main page's banner image
-- Dictates which [C++ feature test macros] are fed to Doxygen's preprocessor
+-   Adds a badge under your main page's banner image
+-   Dictates which [C++ feature test macros] are fed to Doxygen's preprocessor
 
 #### Schema:
 
@@ -385,8 +385,8 @@ A single `string` or an array of `strings`.
 
 #### Default:
 
-- `paths` and `recursive_paths`: No paths are specified by default.
-- `patterns`: `*` (all files are matched)
+-   `paths` and `recursive_paths`: No paths are specified by default.
+-   `patterns`: `*` (all files are matched)
 
 #### Example:
 
@@ -480,10 +480,10 @@ generate_tagfile = true
 
 Specifies the GitHub or GitLab repository the project relates to. Effects:
 
-- Adds a repository link to the navbar
-- Adds repository and "Report an issue" links to the page footer
-- Adds a "Releases" badge under the main page's banner (if [`private_repo`] is `false`)
-- Linkifies issues (`#999`), users (`@person`) and pull requests (`!person`) in the changelog page when [`changelog`] is used
+-   Adds a repository link to the navbar
+-   Adds repository and "Report an issue" links to the page footer
+-   Adds a "Releases" badge under the main page's banner (if [`private_repo`] is `false`)
+-   Linkifies issues (`#999`), users (`@person`) and pull requests (`!person`) in the changelog page when [`changelog`] is used
 
 #### Schema:
 
@@ -524,11 +524,11 @@ html_header = '''
 This option is exposed for more advanced scenarios since most things you'd typically put in a page's `<head>`
 already have their own configuration options:
 
-- Setting page title: [`name`]
-- Adding CSS stylesheets: [`stylesheets`]
-- Adding JS scripts: [`scripts`]
-- Adding page metadata (`<meta>`tags): [`meta_tags`]
-- Controlling robots/scrapers: [`robots`]
+-   Setting page title: [`name`]
+-   Adding CSS stylesheets: [`stylesheets`]
+-   Adding JS scripts: [`scripts`]
+-   Adding page metadata (`<meta>`tags): [`meta_tags`]
+-   Controlling robots/scrapers: [`robots`]
 
 #### Related m.css options:
 
@@ -602,6 +602,13 @@ actually from `strings.h`:
 ]
 ```
 
+**Since v0.14.0**: Wildcards (`*`) are also supported:
+
+```toml
+[implementation_headers]
+'include/strings.h' = [ 'include/impl/strings_*.h' ]
+```
+
 <br><br> <!-- ====================================================================================================== -->
 
 ## `inline_namespaces`
@@ -628,12 +635,12 @@ This property is unnecessary if you're using Doxygen 1.8.19 or later.
 
 Specifies that the documentation generated from this config file is 'internal'. Effects:
 
-- `true`:
-  - Sets Doxygen's [INTERNAL_DOCS] to `YES`
-  - Adds `private` and `internal` to Doxygen's [ENABLED_SECTIONS]
-- `false`:
-  - Sets Doxygen's [INTERNAL_DOCS] to `NO`
-  - Adds `public` and `external` to Doxygen's [ENABLED_SECTIONS]
+-   `true`:
+    -   Sets Doxygen's [INTERNAL_DOCS] to `YES`
+    -   Adds `private` and `internal` to Doxygen's [ENABLED_SECTIONS]
+-   `false`:
+    -   Sets Doxygen's [INTERNAL_DOCS] to `NO`
+    -   Adds `public` and `external` to Doxygen's [ENABLED_SECTIONS]
 
 #### Schema:
 
@@ -686,8 +693,8 @@ custom javascript serves no purpose.
 
 Specifies the license used by the project. Effects:
 
-- Adds a license link to the HTML page footer
-- Adds a badge under your main page's banner image
+-   Adds a license link to the HTML page footer
+-   Adds a badge under your main page's banner image
 
 #### Schema:
 
@@ -827,7 +834,7 @@ A single `string` or list of `strings`:
 
 #### Default:
 
-`files`, `groups`, `namespaces`, `classes`, `concepts` (since `v0.9.1`), `repo`, `theme`
+`files`, `groups`, `namespaces`, `classes`, `concepts` **(since `v0.9.1`)**, `repo`, `theme`
 
 #### Example
 
@@ -837,13 +844,13 @@ navbar = [ 'namespaces', 'classes' ]
 
 #### ℹ&#xFE0F; Notes:
 
-- `repo` is always added if a repository is specified
-- `theme` is always added if a value other than `custom` is specified for [`theme`].
-- `repo` and `theme` may be explicitly specified if you wish to change their positions (otherwise they always appear at the end)
-- **Since v0.9.1**: duplicate links are removed.
-- **Since v0.9.1**: links to empty index pages are removed (e.g. specifying `concepts` for a project that does not contain any C++20 concepts is a no-op)
-- **Since v0.13.0**: `twitter` is always added if a value is specified for [`twitter`].
-- **Since v0.13.0**: `sponsor` is always added if a value is specified for [`sponsor`].
+-   `repo` is always added if a repository is specified
+-   `theme` is always added if a value other than `custom` is specified for [`theme`].
+-   `repo` and `theme` may be explicitly specified if you wish to change their positions (otherwise they always appear at the end)
+-   **Since v0.9.1**: duplicate links are removed.
+-   **Since v0.9.1**: links to empty index pages are removed (e.g. specifying `concepts` for a project that does not contain any C++20 concepts is a no-op)
+-   **Since v0.13.0**: `twitter` is always added if a value is specified for [`twitter`].
+-   **Since v0.13.0**: `sponsor` is always added if a value is specified for [`sponsor`].
 
 #### Related m.css options:
 
@@ -991,8 +998,8 @@ A single `string` or an array of `strings`.
 
 #### Default:
 
-- `paths` and `recursive_paths`: No paths are specified by default.
-- `patterns`: `*.h`, `*.hh`, `*.hxx`, `*.hpp`, `*.h++`, `*.inc`, `*.markdown`, `*.md`, `*.dox`
+-   `paths` and `recursive_paths`: No paths are specified by default.
+-   `patterns`: `*.h`, `*.hh`, `*.hxx`, `*.hpp`, `*.h++`, `*.inc`, `*.markdown`, `*.md`, `*.dox`
 
 #### Example:
 
@@ -1135,8 +1142,8 @@ Specifies the default visual theme to use in the generated HTML pages.
 
 A `string`. May be one of the following values:
 
-- `light`
-- `dark`
+-   `light`
+-   `dark`
 
 #### Default:
 
@@ -1150,7 +1157,7 @@ theme = 'light'
 
 #### ℹ&#xFE0F; Notes:
 
-As of v0.7.0 this option only controls the _default_ theme to use, with there being a navbar button for users to switch
+**Since v0.7.0:** this option only controls the _default_ theme to use, with there being a navbar button for users to switch
 between light and dark as they please.
 
 #### Related m.css options:
