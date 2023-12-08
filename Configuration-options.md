@@ -31,6 +31,7 @@
 -   [license]
 -   [logo]
 -   [macros]
+-   [main_page]
 -   [meta_tags]
 -   [name]
 -   [navbar]
@@ -770,6 +771,53 @@ In addition to the [C++ feature test macros], Poxy automatically defines many 'b
 
 <br><br> <!-- ====================================================================================================== -->
 
+## `main_page`
+
+Sets a specific markdown page to use as the main page, or instructs poxy to search for one.
+
+#### Schema:
+
+A `boolean` or explicit `string` path to the markdown file.
+
+#### Default:
+
+`false`
+
+#### Example:
+
+```toml
+main_page = false # no markdown file will be used as the main page
+main_page = true # try to find a suitable markdown page to use in the poxy.toml directory or a parent
+main_page = 'path/to/the/main_page.md'
+```
+
+#### ℹ&#xFE0F; Notes:
+
+When setting this value to `true`, the library will search for the following filenames, in order:
+
+-   `README.md`
+-   `README.txt`
+-   `README`
+-   `HOME.md`
+-   `HOME.txt`
+-   `HOME`
+-   `MAINPAGE.md`
+-   `MAINPAGE.txt`
+-   `MAINPAGE`
+-   `INDEX.md`
+-   `INDEX.txt`
+-   `INDEX`
+
+Searching starts in the same directory as `poxy.toml`, and continues up through parent directories until a match is found.
+
+Note that the file is assumed to be plain-text and will be parsed as markdown. No other formats are supported.
+
+#### Related Doxygen options:
+
+[USE_MDFILE_AS_MAINPAGE]
+
+<br><br> <!-- ====================================================================================================== -->
+
 ## `meta_tags`
 
 Specifies addititional `<meta>` tags to add to the generated HTML `<head>`.
@@ -1303,6 +1351,7 @@ undocumented = false
 [`logo`]: #logo
 [`jquery`]: #jquery
 [`macros`]: #macros
+[`main_page`]: #main_page
 [`meta_tags`]: #meta_tags
 [`name`]: #name
 [`navbar`]: #navbar
@@ -1360,6 +1409,7 @@ undocumented = false
 [license]: #license
 [logo]: #logo
 [macros]: #macros
+[main_page]: #main_page
 [meta_tags]: #meta_tags
 [name]: #name
 [navbar]: #navbar
@@ -1413,3 +1463,4 @@ undocumented = false
 [m_links_navbar2]: https://mcss.mosra.cz/documentation/doxygen/#navbar-links
 [m_show_undocumented]: https://mcss.mosra.cz/documentation/doxygen/#showing-undocumented-symbols-and-files
 [m_theme_color]: https://mcss.mosra.cz/documentation/doxygen/#theme-selection
+[USE_MDFILE_AS_MAINPAGE]: https://www.doxygen.nl/manual/config.html#cfg_use_mdfile_as_mainpage
