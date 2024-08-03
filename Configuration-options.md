@@ -15,6 +15,7 @@
     -   [examples.paths]
     -   [examples.recursive_paths]
     -   [examples.patterns]
+-   [excluded_symbols]
 -   [extra_files]
 -   [favicon]
 -   [generate_tagfile]
@@ -403,6 +404,30 @@ patterns        = [ '*.h' , '*.cpp' ]
 [EXAMPLE_PATH]  
 [EXAMPLE_RECURSIVE]  
 [EXAMPLE_PATTERNS]
+
+<br><br> <!-- ====================================================================================================== -->
+
+## `excluded_symbols`
+
+One or more symbols to exclude from the doxygen output.
+
+#### Schema:
+
+A single `string` or an array of `strings`.
+
+#### Default:
+
+No symbols are excluded by default.
+
+#### Example:
+
+```toml
+excluded_symbols  = 'toml::impl'
+```
+
+#### Related Doxygen options:
+
+[EXCLUDE_SYMBOLS]
 
 <br><br> <!-- ====================================================================================================== -->
 
@@ -1335,6 +1360,7 @@ undocumented = false
 [`examples.patterns`]: #examplespatterns
 [`examples.recursive_paths`]: #examplesrecursive_paths
 [`examples`]: #examples
+[`excluded_symbols`]: #excluded_symbols
 [`extra_files`]: #extra_files
 [`favicon`]: #favicon
 [`generate_tagfile`]: #generate_tagfile
@@ -1393,6 +1419,8 @@ undocumented = false
 [examples.patterns]: #examplespatterns
 [examples.recursive_paths]: #examplesrecursive_paths
 [examples]: #examples
+[excluded_symbols]: #excluded_symbols
+[exclude_symbols]: https://www.doxygen.nl/manual/config.html#cfg_exclude_symbols
 [extra_files]: #extra_files
 [favicon]: #favicon
 [generate_tagfile]: #generate_tagfile
