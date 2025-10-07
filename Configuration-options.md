@@ -11,6 +11,7 @@
     -   [code_blocks.types]
 -   [cpp]
 -   [description]
+-   [dot]
 -   [examples]
     -   [examples.paths]
     -   [examples.recursive_paths]
@@ -362,6 +363,26 @@ description = 'TOML for modern C++'
 #### Related Doxygen options:
 
 [PROJECT_BRIEF]
+
+<br><br> <!-- ====================================================================================================== -->
+
+## `dot`
+
+Indicates whether the graph generation tool `dot` is available for use by Doxygen.
+
+#### Schema:
+
+A `boolean`.
+
+#### Default:
+
+No value - try to autodiscover if `dot` is available automatically.
+
+#### Example:
+
+```toml
+dot = true
+```
 
 <br><br> <!-- ====================================================================================================== -->
 
@@ -1356,6 +1377,7 @@ undocumented = false
 [`cpp`]: #cpp
 [`defines`]: #macros
 [`description`]: #description
+[`dot`]: #dot
 [`examples.paths`]: #examplespaths
 [`examples.patterns`]: #examplespatterns
 [`examples.recursive_paths`]: #examplesrecursive_paths
@@ -1415,6 +1437,7 @@ undocumented = false
 [cpp]: #cpp
 [defines]: #macros
 [description]: #description
+[dot]: #dot
 [examples.paths]: #examplespaths
 [examples.patterns]: #examplespatterns
 [examples.recursive_paths]: #examplesrecursive_paths
