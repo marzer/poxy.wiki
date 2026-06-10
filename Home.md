@@ -1,3 +1,1 @@
-Welcome to the poxy wiki!
-
-You probably want [Configuration options](https://github.com/marzer/poxy/wiki/Configuration-options).
+These pages have moved: [docs](https://github.com/marzer/poxy/tree/main/docs)
